@@ -1,0 +1,21 @@
+
+# Dependencies
+# (This will ignore the node_modules folder at the root AND inside the functions folder)
+node_modules/
+
+# Firebase Emulators and Cache
+# (This will ignore the .firebase folder you have open in your screenshot)
+.firebase/
+emulators.log
+firebase-debug.log
+database-debug.log
+firestore-debug.log
+pubsub-debug.log
+storage-debug.log
+
+# This file can contain project-specific identifiers, safer to ignore
+.firebaserc
+
+# General
+*.log
+.DS_Store

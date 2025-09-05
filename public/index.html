@@ -1,0 +1,1869 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JobFinder - Your Gateway to a New Career</title>
+    
+    <meta name="description" content="Find Govt Jobs, Private Jobs, CV Builder, Exam Calendar, AI Career Mentor, Interview Prep, and a supportive Community Hub—all in one trusted career platform across India.">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-WMLQWDVHB3"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Tiro+Devanagari+Sanskrit&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://elfsightcdn.com/platform.js" async></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
+        .hero-bg { background: linear-gradient(-45deg, #e0f2fe, #f3e8ff, #dbeafe, #ccfbf1); background-size: 400% 400%; animation: hero-gradient 15s ease infinite; }
+        @keyframes hero-gradient { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        
+        .animated-gradient-text { background: linear-gradient(90deg, #3b82f6, #8b5cf6, #ec4899, #3b82f6); background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: gradient-animation 6s linear infinite; }
+        @keyframes gradient-animation { to { background-position: 200% center; } }
+
+        #animated-subheading-container { position: relative; height: 4rem; display: flex; align-items: center; justify-content: center; }
+        .subheading-item { position: absolute; transition: opacity 0.5s ease-in-out; opacity: 0; }
+        .subheading-item.active { opacity: 1; }
+
+        .tab-link { position: relative; transition: color 0.3s ease; }
+        .tab-link::after { content: ''; position: absolute; bottom: -1px; left: 0; right: 0; height: 2px; background-color: #3b82f6; transform: scaleX(0); transition: transform 0.3s ease-out; }
+        .tab-link[aria-selected="true"] { color: #3b82f6; font-weight: 600; }
+        .tab-link[aria-selected="true"]::after { transform: scaleX(1); }
+        .tab-link i { transition: color 0.3s ease; }
+        .tab-link[aria-selected="true"] i { color: #3b82f6; }
+
+        .tab-content { display: none; }
+        .tab-content.active { display: block; animation: fadeIn 0.5s ease-out forwards; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        @keyframes spin { to { transform: rotate(360deg); } }
+        
+        /* FIX: Replaced Tailwind @apply with standard CSS for broader compatibility */
+        .input-field {
+            margin-top: 0.25rem;
+            display: block;
+            width: 100%;
+            background-color: #f8fafc; /* bg-slate-50 */
+            border: 1px solid #cbd5e1; /* border-slate-300 */
+            border-radius: 0.375rem; /* rounded-md */
+            padding: 0.625rem 1rem; /* px-4 py-2.5 */
+            font-size: 0.875rem; /* text-sm */
+            color: #1e293b; /* text-slate-800 */
+            transition: all 0.3s;
+        }
+        .input-field::placeholder { color: #94a3b8; } /* placeholder-slate-400 */
+        .input-field:focus {
+            outline: none;
+            border-color: #3b82f6; /* focus:border-blue-500 */
+            box-shadow: 0 0 0 1px #3b82f6; /* focus:ring-1 focus:ring-blue-500 */
+        }
+
+        /* ===== NEW 3D Text Card Styles ===== */
+        .logo-name-card {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100px;
+            padding: 1rem;
+            border-radius: 0.75rem;
+            font-weight: 800; /* Extra bold */
+            font-size: 1.125rem; /* Larger font */
+            color: white;
+            text-align: center;
+            line-height: 1.2;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1), 0 1px 3px rgba(0,0,0,0.08), inset 0 -3px 0 rgba(0,0,0,0.2);
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.4);
+            position: relative;
+        }
+        .logo-name-card:hover {
+            transform: translateY(-6px) scale(1.03);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15), 0 6px 6px rgba(0,0,0,0.1), inset 0 -3px 0 rgba(0,0,0,0.2);
+        }
+        .logo-name-card:active {
+             transform: translateY(-2px) scale(1.01);
+             box-shadow: 0 4px 6px rgba(0,0,0,0.1), 0 1px 3px rgba(0,0,0,0.08), inset 0 -1px 0 rgba(0,0,0,0.2);
+        }
+        /* Gradient Styles */
+        .ncs-gradient { background-image: linear-gradient(135deg, #0052D4, #4364F7, #6FB1FC); }
+        .en-gradient { background-image: linear-gradient(135deg, #09203F, #537895); }
+        .wbpsc-gradient { background-image: linear-gradient(135deg, #1D2B64, #F8CDDA); }
+        .aai-gradient { background-image: linear-gradient(135deg, #1488CC, #2B32B2); }
+        .upsc-gradient { background-image: linear-gradient(135deg, #FF9933, #FFFFFF, #138808); color: #000; text-shadow: none;}
+        .ssc-gradient {
+    background-image: linear-gradient(135deg, #8B0000, #DAA520); /* Dark Red to Goldenrod */
+}
+       .railways-gradient {
+    background-image: linear-gradient(135deg, #D31027, #0052D4); /* Vibrant Red to Royal Blue */
+}
+        .sbi-gradient { background-image: linear-gradient(135deg, #00A6F9, #3369E1); }
+        .rbi-gradient { background-image: linear-gradient(135deg, #FFB75E, #ED8F03); }
+        .bel-gradient { 
+            background-image: linear-gradient(135deg, #13547a, #80d0c7);}
+        .bhel-gradient { background-image: linear-gradient(135deg, #f7971e, #ffd200); }
+        .ongc-gradient { background-image: linear-gradient(135deg, #F96400, #FBB03B); }
+        .iocl-gradient { background-image: linear-gradient(135deg, #ff8c00, #ffc837); }
+        .isro-gradient { background-image: linear-gradient(135deg, #f27022, #f58d19); }
+        .drdo-gradient { background-image: linear-gradient(135deg, #4285f4, #ea4335, #fbbc05, #34a853); }
+        .barc-gradient { background-image: linear-gradient(135deg, #003973, #E5E5BE); }
+        .hal-gradient { background-image: linear-gradient(135deg, #0072ff, #00c6ff); }
+        .tcs-gradient { background-image: linear-gradient(135deg, #4A00E0, #8E2DE2); }
+        .cognizant-gradient { background-image: linear-gradient(135deg, #004e92, #000428); }
+        .wipro-gradient { background-image: linear-gradient(135deg, #f857a6, #ff5858); }
+        .ibm-gradient { background-image: linear-gradient(135deg, #0062E6, #33AEFF); }
+        .infosys-gradient { background-image: linear-gradient(135deg, #0052D4, #4364F7, #6FB1FC); }
+        .jio-gradient { background-image: linear-gradient(135deg, #ec3883, #a2338c, #2c3e8f); }
+        .hcl-gradient { background-image: linear-gradient(135deg, #e52d27, #b31217); }
+        .mahindra-gradient { background-image: linear-gradient(135deg, #ff4b1f, #ff9068); }
+        .accenture-gradient { background-image: linear-gradient(135deg, #A80077, #66FF00); }
+        .reliance-gradient { background-image: linear-gradient(135deg, #00c6fb, #005bea); }
+        .tata-gradient { background-image: linear-gradient(135deg, #004e92, #000428); }
+        .itc-gradient { background-image: linear-gradient(135deg, #0f2027, #203a43, #2c5364); }
+        .cesc-gradient { background-image: linear-gradient(135deg, #e52d27, #b31217); }
+        .tatasteel-gradient { background-image: linear-gradient(135deg, #0052A5, #00AEEF); }
+        .exide-gradient { background-image: linear-gradient(135deg, #d31027, #1e5799); }
+        .bandhan-gradient { background-image: linear-gradient(135deg, #B20000, #570000); }
+        .kotak-gradient { background-image: linear-gradient(135deg, #C8102E, #A20D25); }
+        
+        /* ===== DROPDOWN FIX ===== */
+        .logo-card-container { position: relative; }
+        .logo-card-container:has(.logo-dropdown.active) { z-index: 30; }
+        
+        .logo-dropdown { display: none; position: absolute; top: 100%; left: 0; z-index: 20; background: white; border-radius: 0.5rem; box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1); padding: 0.5rem; margin-top: 0.5rem; width: 200px; border: 1px solid #f3f4f6; }
+        .logo-dropdown.active { display: block; }
+        .logo-dropdown a { display: block; padding: 0.5rem 0.75rem; font-size: 0.875rem; color: #374151; border-radius: 0.25rem; transition: background-color 0.2s; }
+        .logo-dropdown a:hover { background-color: #f9fafb; color: #1d4ed8; }
+        
+        .social-link { transition: color 0.3s ease; }
+        .social-link.linkedin:hover { color: #0A66C2; } .social-link.reddit:hover { color: #FF4500; } .social-link.quora:hover { color: #B92B27; } .social-link.youtube:hover { color: #FF0000; } .social-link.email:hover { color: #EA4335; }
+
+        .community-btn { transition: all 0.3s ease; border: 1px solid transparent; }
+        .community-btn.active { background-color: #3b82f6; color: white; border-color: #1d4ed8; box-shadow: 0 4px 14px 0 rgb(0 118 255 / 39%); }
+
+        .reddit-post { display: flex; align-items: flex-start; padding: 1rem; border-bottom: 1px solid #e5e7eb; }
+        .reddit-post:last-child { border-bottom: none; }
+        .post-score { display: flex; flex-direction: column; align-items: center; margin-right: 1rem; font-weight: 700; color: #f97316; min-width: 40px; }
+        .post-score span { font-size: 0.75rem; font-weight: 500; color: #64748b; }
+        .post-title { font-weight: 600; color: #1e293b; text-decoration: none; }
+        .post-title:hover { color: #2563eb; }
+        .post-meta { font-size: 0.8rem; color: #64748b; margin-top: 0.25rem; }
+        .post-meta a:hover { text-decoration: underline; }
+        .loading-spinner { position: absolute; top: 50%; left: 50%; width: 40px; height: 40px; margin: -20px 0 0 -20px; border: 4px solid #f3f4f6; border-top-color: #3b82f6; border-radius: 50%; animation: spin 1s linear infinite; }
+
+        .channel-card, .video-card { background: white; border-radius: 0.75rem; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1); border: 1px solid #e5e7eb; transition: transform 0.3s, box-shadow 0.3s; }
+        .channel-card:hover, .video-card:hover { transform: translateY(-5px); box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1); }
+        .video-card .aspect-video { border-bottom: 1px solid #e5e7eb; }
+
+        #eligibilityResult table { width: 100%; border-collapse: collapse; margin-top: 1rem; font-size: 0.9rem; }
+        #eligibilityResult th, #eligibilityResult td { border: 1px solid #d1d5db; padding: 0.75rem; text-align: left; }
+        #eligibilityResult th { background-color: #f3f4f6; font-weight: 600; }
+        
+        .section-heading-icon { display: inline-block; margin-right: 0.75rem; color: #3b82f6; }
+
+        /* AI Mentor Thinking Animation */
+        .thinking-animation { display: flex; align-items: center; justify-content: center; gap: 8px; }
+        .thinking-animation .dot { width: 12px; height: 12px; background-color: #3b82f6; border-radius: 50%; animation: bounce 1.4s infinite ease-in-out both; }
+        .thinking-animation .dot:nth-child(1) { animation-delay: -0.32s; }
+        .thinking-animation .dot:nth-child(2) { animation-delay: -0.16s; }
+        @keyframes bounce { 0%, 80%, 100% { transform: scale(0); } 40% { transform: scale(1.0); } }
+
+        /* ##### NEW AESTHETIC GITA STYLES ##### */
+        #content-gita {
+            background-image: url('https://htmlcolorcodes.com/assets/images/colors/light-beige-color-solid-background-1920x1080.png');
+            background-size: cover;
+            background-position: center center;
+            padding: 2.5rem;
+            border-radius: 0.75rem;
+            border: 1px solid #d1bfa1;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        .gita-quick-nav button {
+            background-color: rgba(255, 255, 255, 0.8);
+            color: #8c5a2b;
+            border: 1px solid #d1bfa1;
+            border-radius: 9999px;
+            padding: 0.5rem 1rem;
+            font-size: 0.875rem;
+            transition: all 0.3s;
+            backdrop-filter: blur(4px);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        .gita-quick-nav button:hover { background-color: #8c5a2b; color: white; border-color: #8c5a2b; }
+        .gita-quick-nav button.active { background-color: #8c5a2b; color: white; border-color: #8c5a2b; }
+        .gita-shloka {
+            border-left: 4px solid #c2410c; /* amber-600 */
+            padding-left: 1.5rem;
+            padding-top: 1rem;
+            padding-bottom: 1rem;
+            margin-top: 2rem;
+            margin-bottom: 2rem;
+            background-color: rgba(255, 255, 255, 0.6);
+            border-top-right-radius: 0.5rem;
+            border-bottom-right-radius: 0.5rem;
+        }
+        .sanskrit-text {
+            font-family: 'Tiro Devanagari Sanskrit', serif;
+            font-size: 1.5rem; /* text-2xl */
+            color: #6a4222;
+            line-height: 2;
+        }
+        .gita-nav-button {
+             background-color: white;
+             border: 1px solid #c2410c;
+             color: #c2410c;
+             font-weight: 700;
+             padding: 0.75rem 1.5rem;
+             border-radius: 0.5rem;
+             transition: background-color 0.3s, color 0.3s;
+             flex: 1;
+             text-align: center;
+             box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        .gita-nav-button:hover { background-color: #c2410c; color: white; }
+        .gita-nav-button:disabled {
+            background-color: #e2e8f0; /* slate-200 */
+            color: #94a3b8; /* slate-400 */
+            border-color: #cbd5e1; /* slate-300 */
+            cursor: not-allowed;
+        }
+
+        /* ##### NEW: CURRENT AFFAIRS STYLES ##### */
+        .news-card {
+            background-color: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .news-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+        }
+        .news-card-title {
+            font-weight: 700;
+            font-size: 1.125rem;
+            color: #1e293b;
+            text-decoration: none;
+        }
+        .news-card-title:hover { color: #2563eb; }
+        .news-card-meta {
+            font-size: 0.875rem;
+            color: #64748b;
+            margin-top: 0.5rem;
+        }
+
+        /* ===== NEW, RELIABLE PRINT STYLES ===== */
+        @media print {
+            body > :not(#print-mount) { display: none; }
+            #print-mount { display: block; }
+            .text-blue-700 { color: #2b6cb0 !important; -webkit-print-color-adjust: exact; color-adjust: exact; }
+            .border-blue-200 { border-color: #bee3f8 !important; -webkit-print-color-adjust: exact; color-adjust: exact; }
+        }
+        
+        /* Styles for the new Community Comment Section */
+        .comments-wrap{max-width:900px;margin:0 auto}
+        .comments-card{background:#fff;border-radius:12px;padding:12px;border:1px solid #e6e6e6}
+        .comments-signin{display:flex;gap:8px;align-items:center}
+        .comments-btn{background:#2563eb;color:#fff;padding:8px 12px;border-radius:8px;border:0;cursor:pointer}
+        .comments-outline{background:transparent;border:1px solid #ddd;color:#111;padding:8px 12px;border-radius:8px}
+        .comments-textarea{width:100%;min-height:70px;border-radius:8px;padding:10px;border:1px solid #e6e6e6;resize:vertical}
+        .comment{padding:10px 0;border-bottom:1px solid #f1f1f1}
+        .comment:last-of-type { border-bottom: none; }
+        .comment-meta{font-size:13px;color:#6b7280}
+        .comment-actions{display:flex;gap:8px;margin-top:8px}
+        .reply-box{margin-top:8px}
+        .small-btn{background:transparent;border:0;color:#2563eb;cursor:pointer;padding:6px}
+        .likes{font-weight:600;color:#111;margin-left:6px}
+        .reply{margin-left:18px}
+        .owner{font-weight:700}
+        .time{color:#6b7280;font-size:12px;margin-left:8px}
+
+        /* ===== NEW: EXAM CALENDAR CARD STYLES ===== */
+        .exam-card {
+            background-color: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .exam-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+        }
+        .exam-card-title {
+            font-weight: 700;
+            font-size: 1.125rem; /* 18px */
+            color: #1e293b; /* slate-800 */
+            margin-bottom: 0.5rem;
+        }
+        .exam-card-description {
+            font-size: 0.875rem; /* 14px */
+            color: #64748b; /* slate-500 */
+            flex-grow: 1; /* Pushes the link to the bottom */
+            margin-bottom: 1rem;
+        }
+        .exam-card-link {
+            display: inline-block;
+            text-align: center;
+            background-color: #3b82f6; /* blue-500 */
+            color: white;
+            padding: 0.75rem 1rem;
+            border-radius: 0.5rem; /* 8px */
+            font-weight: 600;
+            text-decoration: none;
+            transition: background-color 0.3s ease;
+        }
+        .exam-card-link:hover { background-color: #2563eb; /* blue-600 */ }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <audio id="background-music" src="https://files.catbox.moe/xwmjq7.mp3" loop></audio>
+    <header class="bg-white/80 backdrop-blur-sm shadow-sm sticky top-0 z-40">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold animated-gradient-text">JobFinder</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-bg py-20 md:py-28 overflow-hidden">
+            <div class="container mx-auto px-6 text-center">
+                <h1 class="text-4xl md:text-6xl font-extrabold text-slate-900 leading-tight mb-4 min-h-[6rem] md:min-h-[10rem]">Find <span id="typed-animation" class="animated-gradient-text"></span></h1>
+                <div id="animated-subheading-container">
+                    <p id="animated-subheading" class="text-lg text-slate-600 max-w-3xl mx-auto"></p>
+                </div>
+            </div>
+        </section>
+        
+        <div class="container mx-auto px-4 sm:px-6 py-4 -mt-12">
+            <div class="bg-white border-b border-slate-200 rounded-t-lg shadow-md">
+                 <nav role="tablist" class="-mb-px flex flex-wrap justify-center gap-x-2 md:gap-x-8" aria-label="Tabs">
+                     <button role="tab" aria-selected="true" data-tab-target="#content-govt-jobs" class="tab-link flex items-center gap-2 whitespace-nowrap py-4 px-2 text-sm font-medium text-slate-500 hover:text-blue-600"><i data-lucide="building-2" class="w-4 h-4"></i>Govt Jobs</button>
+                     <button role="tab" aria-selected="false" data-tab-target="#content-private-jobs" class="tab-link flex items-center gap-2 whitespace-nowrap py-4 px-2 text-sm font-medium text-slate-500 hover:text-blue-600"><i data-lucide="briefcase" class="w-4 h-4"></i>Private Jobs</button>
+                     <button role="tab" aria-selected="false" data-tab-target="#content-current-affairs" class="tab-link flex items-center gap-2 whitespace-nowrap py-4 px-2 text-sm font-medium text-slate-500 hover:text-blue-600"><i data-lucide="newspaper" class="w-4 h-4"></i>Current Affairs</button>
+                     <button role="tab" aria-selected="false" data-tab-target="#content-community-hub" class="tab-link flex items-center gap-2 whitespace-nowrap py-4 px-2 text-sm font-medium text-slate-500 hover:text-blue-600"><i data-lucide="users" class="w-4 h-4"></i>Community Hub</button>
+                     <button role="tab" aria-selected="false" data-tab-target="#content-cv-builder" class="tab-link flex items-center gap-2 whitespace-nowrap py-4 px-2 text-sm font-medium text-slate-500 hover:text-blue-600"><i data-lucide="file-text" class="w-4 h-4"></i>CV Builder</button>
+                     <button role="tab" aria-selected="false" data-tab-target="#content-calendar" class="tab-link flex items-center gap-2 whitespace-nowrap py-4 px-2 text-sm font-medium text-slate-500 hover:text-blue-600"><i data-lucide="calendar-days" class="w-4 h-4"></i>Exam Calendar</button>
+                     <button role="tab" aria-selected="false" data-tab-target="#content-eligibility" class="tab-link flex items-center gap-2 whitespace-nowrap py-4 px-2 text-sm font-medium text-slate-500 hover:text-blue-600"><i data-lucide="sparkles" class="w-4 h-4"></i>AI Career Mentor</button>
+                     <button role="tab" aria-selected="false" data-tab-target="#content-learning-hub" class="tab-link flex items-center gap-2 whitespace-nowrap py-4 px-2 text-sm font-medium text-slate-500 hover:text-blue-600"><i data-lucide="graduation-cap" class="w-4 h-4"></i>Prep & Learning Hub</button>
+                     <button role="tab" aria-selected="false" data-tab-target="#content-gita" class="tab-link flex items-center gap-2 whitespace-nowrap py-4 px-2 text-sm font-medium text-slate-500 hover:text-blue-600"><i data-lucide="book-open" class="w-4 h-4"></i>Srimad Bhagavad Gita</button>
+                     <button role="tab" aria-selected="false" data-tab-target="#content-contact" class="tab-link flex items-center gap-2 whitespace-nowrap py-4 px-2 text-sm font-medium text-slate-500 hover:text-blue-600"><i data-lucide="mail" class="w-4 h-4"></i>Contact Us</button>
+                     <button role="tab" aria-selected="false" data-tab-target="#content-privacy-policy" class="tab-link flex items-center gap-2 whitespace-nowrap py-4 px-2 text-sm font-medium text-slate-500 hover:text-blue-600"><i data-lucide="shield" class="w-4 h-4"></i>Privacy Policy</button>
+                     <button role="tab" aria-selected="false" data-tab-target="#content-terms-of-service" class="tab-link flex items-center gap-2 whitespace-nowrap py-4 px-2 text-sm font-medium text-slate-500 hover:text-blue-600"><i data-lucide="file-check-2" class="w-4 h-4"></i>Terms of Service</button>
+                 </nav>
+            </div>
+        </div>
+
+        <div class="container mx-auto px-4 sm:px-6 py-12">
+            <div id="content-govt-jobs" class="tab-content active">
+                <div class="text-center mb-8"><h2 class="text-3xl font-bold text-slate-900">Government Organizations Directory</h2><p class="text-slate-500 mt-2 max-w-2xl mx-auto">Click any card for direct links to their official site, notifications, and application portal.</p></div>
+                <p class="text-center text-xs text-slate-500 italic mb-12 bg-slate-100 p-2 rounded-md max-w-lg mx-auto">“All Government Job links provided here point to official portals. We do not own or control these sites.”</p>
+                <div class="pb-16">
+                    <h3 class="text-2xl font-bold text-slate-800 mb-6 border-b pb-2"><i class="fa-solid fa-landmark-flag section-heading-icon"></i>National Portals & State Commissions</h3><div id="govt-portals-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6"></div>
+                    <h3 class="text-2xl font-bold text-slate-800 mt-16 mb-6 border-b pb-2"><i class="fa-solid fa-user-tie section-heading-icon"></i>Central & All-India Services</h3><div id="govt-logo-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6"></div>
+                    <h3 class="text-2xl font-bold text-slate-800 mt-16 mb-6 border-b pb-2"><i class="fa-solid fa-industry section-heading-icon"></i>Public Sector Undertakings (PSUs)</h3><div id="psu-logo-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6"></div>
+                    <h3 class="text-2xl font-bold text-slate-800 mt-16 mb-6 border-b pb-2"><i class="fa-solid fa-flask-vial section-heading-icon"></i>Scientific & Technical Organizations</h3><div id="tech-logo-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6"></div>
+                    
+                    <h3 class="text-2xl font-bold text-slate-800 mt-16 mb-6 border-b pb-2"><i class="fa-solid fa-user-graduate section-heading-icon"></i>Apprenticeships & Internships</h3>
+                    <div class="text-center bg-white p-8 rounded-lg shadow-md border">
+                        <p class="text-slate-600 mb-6 max-w-2xl mx-auto">Explore nationwide opportunities through these official government portals. Click a button to visit the site directly.</p>
+                        <div class="flex flex-wrap justify-center gap-4">
+                            <a href="https://www.apprenticeshipindia.gov.in" target="_blank" rel="noopener noreferrer" class="inline-block text-white font-semibold py-3 px-6 rounded-lg transition-transform transform hover:scale-105 bg-blue-600 hover:bg-blue-700">
+                                Apprenticeship Portal (NAPS)
+                            </a>
+                            <a href="https://nats.education.gov.in" target="_blank" rel="noopener noreferrer" class="inline-block text-white font-semibold py-3 px-6 rounded-lg transition-transform transform hover:scale-105 bg-green-600 hover:bg-green-700">
+                                Apprenticeship Training (NATS)
+                            </a>
+                            <a href="https://internship.aicte-india.org" target="_blank" rel="noopener noreferrer" class="inline-block text-white font-semibold py-3 px-6 rounded-lg transition-transform transform hover:scale-105 bg-orange-500 hover:bg-orange-600">
+                                Internship Portal (AICTE)
+                            </a>
+                            <a href="https://www.skillindiadigital.gov.in/home" target="_blank" rel="noopener noreferrer" class="inline-block text-white font-semibold py-3 px-6 rounded-lg transition-transform transform hover:scale-105 bg-yellow-500 hover:bg-yellow-600">
+                                Skill India Digital
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="content-private-jobs" class="tab-content">
+                <div class="text-center mb-8"><h2 class="text-3xl font-bold text-slate-900">Private Sector Directory</h2><p class="text-slate-500 mt-2 max-w-2xl mx-auto">Click any card to go directly to the company's official careers page.</p></div>
+                <p class="text-center text-xs text-slate-500 italic mb-12 bg-slate-100 p-2 rounded-md max-w-lg mx-auto">“All Private Job links provided here point to official portals. We do not own or control these sites.”</p>
+                <div class="pb-16">
+                    <h3 class="text-2xl font-bold text-slate-800 mb-6 border-b pb-2"><i class="fa-solid fa-laptop-code section-heading-icon"></i>IT & Consulting Majors</h3><div id="private-it-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6"></div>
+                    <h3 class="text-2xl font-bold text-slate-800 mt-16 mb-6 border-b pb-2"><i class="fa-solid fa-building-user section-heading-icon"></i>Conglomerates & FMCG</h3><div id="private-fmcg-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6"></div>
+                    <h3 class="text-2xl font-bold text-slate-800 mt-16 mb-6 border-b pb-2"><i class="fa-solid fa-piggy-bank section-heading-icon"></i>Banking & Financial Services</h3><div id="private-banking-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6"></div>
+                </div>
+            </div>
+
+            <div id="content-current-affairs" class="tab-content">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold text-slate-900">Today's Top Headlines</h2>
+                    <p class="text-slate-500 mt-2 max-w-2xl mx-auto">Stay updated with the latest news and events relevant to your exam preparation.</p>
+                    
+                    <button id="refresh-news-btn" class="mt-4 bg-blue-500 text-white font-semibold py-2 px-4 rounded-lg hover:bg-blue-600 transition duration-300 flex items-center justify-center gap-2 mx-auto">
+                        <i data-lucide="refresh-cw" class="w-4 h-4"></i> Refresh News
+                    </button>
+                    
+                </div>
+                <div id="news-feed-container" class="max-w-4xl mx-auto space-y-6 relative min-h-[200px]">
+                </div>
+            </div>
+
+            <div id="content-community-hub" class="tab-content">
+                <div class="comments-wrap">
+                    <h2 style="margin-top:0; font-weight: 700;" class="text-3xl text-center mb-8">Community Discussion</h2>
+
+                    <div class="comments-card" id="authCard">
+                        <div class="comments-signin">
+                            <div id="userArea">
+                                <button class="comments-btn" id="googleSignInBtn">Sign in with Google</button>
+                            </div>
+                            <div style="margin-left:auto">
+                                <small class="comment-meta">You must sign in to comment. Your account name will be shown publicly.</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="height:12px"></div>
+
+                    <div class="comments-card">
+                        <div style="display:flex;gap:12px;align-items:flex-start">
+                            <img id="avatar" src="" alt="" style="width:48px;height:48px;border-radius:50%;background:#eee">
+                            <div style="flex:1">
+                                <textarea id="newComment" class="comments-textarea" placeholder="Add a public comment"></textarea>
+                                <div style="display:flex;gap:8px;margin-top:8px">
+                                    <button class="comments-btn" id="postCommentBtn">Post</button>
+                                    <button class="comments-outline" id="cancelCommentBtn">Clear</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="height:12px"></div>
+
+                    <div id="commentsList" class="comments-card"></div>
+                </div>
+            </div>
+
+            <div id="content-cv-builder" class="tab-content">
+                <div class="max-w-7xl mx-auto">
+                    <h2 class="text-3xl font-bold text-center mb-2">Professional CV Builder</h2>
+                    <p class="text-center text-slate-500 mb-8">Fill in your details below to create a professional resume in minutes.</p>
+                
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+                        <div class="bg-white p-6 rounded-lg shadow-md border border-slate-200">
+                            <form id="cv-form" onsubmit="event.preventDefault();">
+                                <h3 class="text-xl font-bold text-slate-800 mb-4 border-b pb-2">Personal Information</h3>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="font-medium text-slate-700 text-sm">First Name</label>
+                                        <input type="text" id="f_id" class="input-field" placeholder="e.g., Shila">
+                                    </div>
+                                    <div>
+                                        <label class="font-medium text-slate-700 text-sm">Last Name</label>
+                                        <input type="text" id="l_id" class="input-field" placeholder="e.g., Das">
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                                    <div>
+                                        <label class="font-medium text-slate-700 text-sm">Mobile No.</label>
+                                        <input type="text" id="mobile" class="input-field" placeholder="e.g., 9876543210">
+                                    </div>
+                                    <div>
+                                        <label class="font-medium text-slate-700 text-sm">Email ID</label>
+                                        <input type="email" id="email" class="input-field" placeholder="e.g., krishna.madhav@example.com">
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                                    <div>
+                                        <label class="font-medium text-slate-700 text-sm">Date of Birth</label>
+                                        <input type="date" id="dob" class="input-field">
+                                    </div>
+                                    <div>
+                                        <label class="font-medium text-slate-700 text-sm">LinkedIn Profile</label>
+                                        <input type="text" id="linkedin" class="input-field" placeholder="e.g., linkedin.com/in/your-profile">
+                                    </div>
+                                </div>
+                                
+                                <h3 class="text-xl font-bold text-slate-800 mt-8 mb-4 border-b pb-2">Education</h3>
+                                
+                                <div id="qualifications-container" class="space-y-4">
+                                    </div>
+                                <button type="button" id="add-qualification-btn" class="mt-4 bg-blue-100 text-blue-800 text-sm font-semibold px-4 py-2 rounded-lg hover:bg-blue-200 transition-all duration-300 flex items-center gap-2">
+                                    <i data-lucide="plus-circle" class="w-4 h-4"></i> Add Another Qualification
+                                </button>
+                                <div class="mt-4">
+                                     <label class="font-medium text-slate-700 text-sm">Higher Secondary (12th)</label>
+                                     <div class="grid grid-cols-2 gap-x-4 gap-y-2 mt-1">
+                                         <input type="text" id="hs_institute" class="input-field col-span-2" placeholder="Institute Name">
+                                         <input type="text" id="hs_department" class="input-field" placeholder="Stream (e.g., Vocational)">
+                                         <input type="text" id="hs_board" class="input-field" placeholder="Board">
+                                         <input type="number" id="hs_percent" class="input-field" placeholder="Percentage">
+                                         <input type="number" id="hs_year" class="input-field" placeholder="Year">
+                                     </div>
+                                </div>
+                                <div class="mt-4">
+                                <label class="font-medium text-slate-700 text-sm">Secondary (10th)</label>
+                                <div class="grid grid-cols-2 gap-x-4 gap-y-2 mt-1">
+                                    <input type="text" id="sec_institute" class="input-field col-span-2" placeholder="Institute Name">
+                                    <input type="text" id="sec_board" class="input-field" placeholder="Board">
+                                    <input type="number" id="sec_percent" class="input-field" placeholder="Percentage">
+                                    <input type="number" id="sec_year" class="input-field" placeholder="Year">
+                                </div>
+                                </div>
+                                
+                                <h3 class="text-xl font-bold text-slate-800 mt-8 mb-4 border-b pb-2">Skills</h3>
+                                <div>
+                                    <label class="font-medium text-slate-700 text-sm">Technical Skills</label>
+                                    <textarea id="technical" rows="2" class="input-field" placeholder="e.g., Python, C++, Java"></textarea>
+                                </div>
+                                <div class="mt-4">
+                                    <label class="font-medium text-slate-700 text-sm">Tools & Technologies</label>
+                                    <textarea id="tools" rows="2" class="input-field" placeholder="e.g., VS Code, Git"></textarea>
+                                </div>
+                                
+                                <h3 class="text-xl font-bold text-slate-800 mt-8 mb-4 border-b pb-2">Projects</h3>
+                                <div>
+                                    <label class="font-medium text-slate-700 text-sm">Describe your most significant project(s)</label>
+                                    <textarea id="projects" rows="4" class="input-field" placeholder="Describe the project title, your role, and the technologies used."></textarea>
+                                </div>
+                                
+                                <h3 class="text-xl font-bold text-slate-800 mt-8 mb-4 border-b pb-2">Career Objective</h3>
+                                <div class="relative">
+                                    <textarea id="cr_obj" rows="4" class="input-field" placeholder="Click the 'Generate with AI' button or write your own objective here."></textarea>
+                                    <button type="button" id="generate-objective-btn" class="absolute top-2 right-2 bg-blue-500 text-white text-xs font-semibold px-2 py-1 rounded-full hover:bg-blue-600 flex items-center gap-1 transition-transform transform hover:scale-110">
+                                        <i data-lucide="sparkles" class="w-3 h-3"></i> Generate with AI
+                                    </button>
+                                </div>
+                                
+                                <h3 class="text-xl font-bold text-slate-800 mt-8 mb-4 border-b pb-2">Declaration & Signature</h3>
+                                <div>
+                                    <label class="font-medium text-slate-700 text-sm">Declaration</label>
+                                    <textarea id="declaration" rows="3" class="input-field">I hereby declare that the information provided is true to the best of my knowledge.</textarea>
+                                </div>
+                                <div class="mt-4">
+                                    <label class="font-medium text-slate-700 text-sm">Place</label>
+                                    <input type="text" id="place" class="input-field" placeholder="e.g., Kolkata">
+                                </div>
+                            </form>
+                        </div>
+                        
+                         <div class="sticky top-24">
+                             <div class="bg-white p-6 rounded-lg shadow-md border border-slate-200">
+                                 <div class="flex justify-between items-center mb-4">
+                                     <h3 class="text-xl font-bold text-slate-800">Live Preview</h3>
+                                     <button id="print-cv-btn" class="bg-blue-600 text-white font-semibold px-4 py-2 rounded-lg hover:bg-blue-700 transition-all duration-300 flex items-center gap-2">
+                                         <i data-lucide="printer" class="w-5 h-5"></i> Download PDF
+                                     </button>
+                                 </div>
+                                 <div id="cv-preview" class="border p-4 rounded-lg h-[600px] overflow-y-auto bg-slate-50 text-sm">
+                                     </div>
+                             </div>
+                         </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="content-calendar" class="tab-content">
+                <div class="bg-white p-2 sm:p-6 rounded-xl shadow-md">
+                    <h2 class="text-3xl font-bold text-center mb-6">Exam & Events Calendar</h2>
+                    <div class="aspect-w-16 aspect-h-9 border rounded-lg overflow-hidden">
+                        <iframe src="https://calendar.google.com/calendar/embed?height=600&wkst=1&ctz=Asia%2FKolkata&bgcolor=%23ffffff&showTitle=0&showNav=1&showPrint=0&showTabs=1&showCalendars=1&showTz=0&src=c3VkaXB0YWJ1c2luZXNzMThAZ21haWwuY29t&src=ZW4uaW5kaWFuI2hvbGlkYXlAZ3JvdXAudi5jYWxlbmRhci5nb29nbGUuY29t&color=%23039BE5&color=%230B8043" style="border-width:0" class="w-full h-full"></iframe>
+                    </div>
+                    <div class="mt-12">
+                        <h3 class="text-2xl font-bold text-center mb-8 text-slate-800">Major Examination Schedules</h3>
+                        <div id="exam-cards-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                            </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="content-eligibility" class="tab-content">
+                <div class="max-w-4xl mx-auto">
+                    <div id="mentor-initial-view">
+                        <div class="bg-white p-8 rounded-xl shadow-md text-center">
+                            <i data-lucide="sparkles" class="w-16 h-16 mx-auto text-blue-500"></i>
+                            <h2 class="text-3xl font-bold mt-4 mb-2">AI Career & Exam Mentor</h2>
+                            <p class="text-slate-500 mb-8">Your personal guide to navigating your career path. <br> What can I help you with today?</p>
+                            <div class="flex justify-center gap-4">
+                                <button id="show-career-form" class="bg-blue-600 text-white font-semibold py-3 px-6 rounded-lg hover:bg-blue-700 transition">
+                                    <i data-lucide="briefcase" class="w-5 h-5 mr-2 inline-block"></i> Career Guidance
+                                </button>
+                                <button id="show-exam-form" class="bg-slate-200 text-slate-800 font-semibold py-3 px-6 rounded-lg hover:bg-slate-300 transition">
+                                    <i data-lucide="file-text" class="w-5 h-5 mr-2 inline-block"></i> Exam Preparation
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="mentor-form-view" class="hidden">
+                        <div class="bg-white p-8 rounded-xl shadow-md">
+                            <h2 class="text-3xl font-bold text-center mb-2">AI Career Mentor</h2>
+                            <p class="text-center text-slate-500 mb-8">Get personalized guidance for your career path.</p>
+                            <div class="space-y-6">
+                                <div>
+                                    <label for="userAgeSlider" class="font-medium text-slate-700">Your Age: <span id="ageValue" class="font-bold text-blue-600">25</span> years</label>
+                                    <input type="range" id="userAgeSlider" min="10" max="60" value="25" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer mt-2">
+                                </div>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    <div>
+                                        <label class="font-medium text-slate-700">Highest Qualification</label>
+                                        <select id="userQualification" class="input-field">
+                                            <option>10th Pass</option>
+                                            <option>12th Pass</option>
+                                            <option>ITI</option>
+                                            <option>Diploma</option>
+                                            <option selected>Graduate</option>
+                                            <option>Post Graduate</option>
+                                        </select>
+                                    </div>
+                                    <div id="qualification-details-div" class="hidden">
+                                        <label id="userDisciplineLabel" for="userDiscipline" class="font-medium text-slate-700">Your Discipline</label>
+                                        <input type="text" id="userDiscipline" class="input-field" placeholder="e.g., B.Sc in Physics">
+                                    </div>
+                                    <div>
+                                        <label class="font-medium text-slate-700">Preferred Sector</label>
+                                        <select id="userSector" class="input-field">
+                                            <option>Govt Jobs</option>
+                                            <option>IT Sector</option>
+                                            <option>Healthcare</option>
+                                            <option>Core Engineering</option>
+                                            <option>Banking & Finance</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="flex items-center pt-2">
+                                    <input id="isConfused" type="checkbox" class="h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500">
+                                    <label for="isConfused" class="ml-2 block text-sm text-slate-900">I'm confused and need comprehensive guidance.</label>
+                                </div>
+                            </div>
+                            <button id="checkEligibilityBtn" class="mt-8 w-full bg-blue-600 text-white font-semibold py-3 px-4 rounded-lg hover:bg-blue-700 transition duration-300 flex items-center justify-center gap-2">
+                                Get My Career Plan
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div id="eligibilityResult" class="mt-8 p-6 bg-slate-50 rounded-lg hidden border"></div>
+                    
+                    <div id="follow-up-chat" class="hidden mt-8 bg-white p-6 rounded-xl shadow-md border">
+                        <h3 class="text-xl font-bold text-slate-800 mb-4">Still have questions?</h3>
+                        <p class="text-sm text-slate-500 mb-4">Ask a follow-up question to get more details about the plan above.</p>
+                        <div class="flex gap-2">
+                            <input type="text" id="chat-input" class="input-field" placeholder="Type your question here...">
+                            <button id="send-chat-btn" class="bg-blue-600 text-white font-semibold px-4 py-2 rounded-lg hover:bg-blue-700 transition">Send</button>
+                        </div>
+                        <div id="chat-response" class="mt-4 text-sm text-slate-700"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="content-learning-hub" class="tab-content">
+                <div class="text-center mb-12"><h2 class="text-3xl font-bold text-slate-900">Prep & Learning Hub</h2><p class="text-slate-500 mt-2 max-w-2xl mx-auto">A curated list of the best YouTube resources to help you prepare for exams, learn new skills, and stay motivated.</p></div>
+                <h3 class="text-2xl font-bold text-slate-800 mb-6 border-b pb-2"><i class="fa-solid fa-star section-heading-icon"></i>Featured Videos</h3>
+                <div id="featured-videos-container" class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16"></div>
+                <h3 class="text-2xl font-bold text-slate-800 mb-6 border-b pb-2"><i class="fa-solid fa-thumbs-up section-heading-icon"></i>Recommended Channels</h3>
+                <div id="learning-channels-container" class="space-y-16"></div>
+                <div class="mt-20 text-center max-w-3xl mx-auto"><div class="bg-white p-8 rounded-xl shadow-md border italic text-slate-600 space-y-6"><div><p>"The creators featured on this site have lit countless lamps of knowledge and inspiration. I am simply a fellow subscriber, a brother holding a mirror to reflect their brilliant light for all of us on our own journeys."</p><p class="mt-4">"My only wish is that this shared wisdom helps you discover your path, achieve your dreams, and fill your life with purpose and joy. All credit and heartfelt thanks belong to the original creators who illuminate the way for us all."</p><p class="mt-4">"Wishing every one of you the very best in life."</p></div><div class="border-t border-slate-200 pt-6 text-sm text-slate-500 space-y-4"><p><b>हिन्दी संस्करण:</b> "इस साइट पर दिखाए गए रचनाकारों ने ज्ञान और प्रेरणा के अनगिनत दीपक जलाए हैं।..."</p><p><b>বাংলা সংস্করণ:</b> "এই সাইটে প্রদর্শিত নির্মাতারা জ্ঞান এবং অনুপ্রেরণার অগণিত প্রদীপ জ্বালিয়েছেন।..."</p></div></div></div>
+            </div>
+
+            <div id="content-gita" class="tab-content">
+                <div id="gita-content-wrapper" class="relative">
+                   </div>
+            </div>
+            <div id="content-contact" class="tab-content">
+                 <section class="max-w-4xl mx-auto"><div class="bg-white p-8 rounded-lg shadow-lg border border-slate-200"><div class="text-center"><img src="https://t4.ftcdn.net/jpg/09/98/83/73/360_F_998837379_oY4BgWArLBAFeoMelc7hG7mkyKqu7lUg.jpg" alt="Sudipta Das" class="w-32 h-32 rounded-full mx-auto mb-4 shadow-lg object-cover"><h2 class="text-3xl font-bold text-slate-900">Sudipta Das</h2><p class="text-lg text-blue-600 font-semibold">Founder of JobFinder</p><div class="text-slate-600 mt-4 max-w-xl mx-auto space-y-2"><p>Welcome to JobFinder! Our mission is to provide a simple, reliable, and trustworthy platform to help you explore career opportunities with ease. We believe everyone deserves the chance to build a career they love, and we’re here to guide and support you every step of the way.</p></div><div class="mt-6"><button id="open-team-modal" class="bg-blue-100 text-blue-800 font-semibold py-2 px-5 rounded-full hover:bg-blue-200 transition">Meet the Core Team</button></div></div><div class="mt-12 text-center border-t border-slate-200 pt-8"><h3 class="text-2xl font-bold text-slate-800 mb-6">“Walking the path of growth, together.
+
+Learning, sharing, and inspiring every step”</h3><div class="elfsight-app-6045a7e3-bff3-4ab4-8dea-beb358b29c1b" data-elfsight-app-lazy></div></div><div class="mt-12 text-center border-t border-slate-200 pt-8"><img src="https://upload.wikimedia.org/wikipedia/commons/0/0b/Swami_Vivekananda-1893-09-signed.jpg" alt="Swami Vivekananda" class="w-48 mx-auto mb-6 rounded-lg shadow-md"><h3 class="text-2xl font-bold text-slate-800 mb-6">Inspiration for Success</h3><div class="space-y-6 text-left max-w-2xl mx-auto"><div><p class="text-lg font-semibold text-slate-700">"Arise, awake, and stop not till the goal is reached."</p></div><div class="border-t border-slate-200 pt-6"><p class="text-lg font-semibold text-slate-700">"You have to grow from the inside out. None can teach you, none can make you spiritual. There is no other teacher but your own soul."</p></div></div></div></div></section>
+            </div>
+            
+            <div id="content-privacy-policy" class="tab-content">
+                <div class="max-w-4xl mx-auto bg-white p-8 rounded-lg shadow-md border">
+                    <h2 class="text-3xl font-bold text-slate-900 mb-4 text-center">🔒 Privacy Policy – JobFinder</h2>
+                    <p class="text-center text-sm text-slate-500 mb-8">Last Updated: August 29, 2025</p>
+                    
+                    <h3 class="text-xl font-bold text-slate-800 mt-6 mb-3">1. Introduction</h3>
+                    <p class="text-slate-600 mb-4 leading-relaxed">JobFinder respects your privacy. This Privacy Policy explains how we handle your information in line with the Digital Personal Data Protection Act (DPDPA), 2023.</p>
+                    
+                    <h3 class="text-xl font-bold text-slate-800 mt-6 mb-3">2. Information We Collect</h3>
+                    <p class="text-slate-600 mb-4 leading-relaxed"><strong class="font-semibold text-slate-700">Information You Provide:</strong> When using the CV Builder or AI Career Mentor, you may enter personal details such as name, education, and career history. This information is processed locally in your browser and is not stored or transmitted to our servers.</p>
+                    <p class="text-slate-600 mb-4 leading-relaxed"><strong class="font-semibold text-slate-700">Automatically Collected Data:</strong> We may collect limited, non-identifiable data (e.g., IP address, browser type, pages visited) for analytics and performance optimization.</p>
+                    
+                    <h3 class="text-xl font-bold text-slate-800 mt-6 mb-3">3. How We Use Your Information</h3>
+                    <p class="text-slate-600 mb-4 leading-relaxed">We use your data only for its intended purpose:</p>
+                    <ul class="list-disc list-inside text-slate-600 mb-4 pl-4">
+                        <li class="mb-2">To generate resumes in the CV Builder.</li>
+                        <li class="mb-2">To provide personalized guidance via the AI Career Mentor.</li>
+                    </ul>
+                    <p class="text-slate-600 mb-4 leading-relaxed">We do not sell, share, or use your personal information for advertising or marketing.</p>
+                    
+                    <h3 class="text-xl font-bold text-slate-800 mt-6 mb-3">4. Data Storage & Security</h3>
+                    <p class="text-slate-600 mb-4 leading-relaxed">We do not store the personal data you input into our tools.</p>
+                    <p class="text-slate-600 mb-4 leading-relaxed">Since processing occurs on your device, protecting your data depends on the security of your device and internet connection.</p>
+                    
+                    <h3 class="text-xl font-bold text-slate-800 mt-6 mb-3">5. Third-Party Services</h3>
+                    <p class="text-slate-600 mb-4 leading-relaxed">Our Service may include:</p>
+                    <ul class="list-disc list-inside text-slate-600 mb-4 pl-4">
+                        <li class="mb-2"><strong class="font-semibold text-slate-700">Google Fonts & Analytics</strong> – collects anonymous data to improve design and performance.</li>
+                        <li class="mb-2"><strong class="font-semibold text-slate-700">Embedded Content</strong> – (e.g., YouTube, Elfsight) behaves exactly as if you visited the external site directly. Such sites may collect data, use cookies, and track usage.</li>
+                        <li class="mb-2"><strong class="font-semibold text-slate-700">External Links</strong> – We are not responsible for the privacy practices of third-party websites linked from JobFinder.</li>
+                    </ul>
+                    
+                    <h3 class="text-xl font-bold text-slate-800 mt-6 mb-3">6. Cookies</h3>
+                    <p class="text-slate-600 mb-4 leading-relaxed">We may use cookies to enhance usability and analytics. You can disable cookies in your browser settings, but this may limit functionality.</p>
+                    
+                    <h3 class="text-xl font-bold text-slate-800 mt-6 mb-3">7. User Rights Under the DPDPA</h3>
+                    <p class="text-slate-600 mb-4 leading-relaxed">As an Indian user, you have rights under the DPDPA 2023, including:</p>
+                    <ul class="list-disc list-inside text-slate-600 mb-4 pl-4">
+                        <li class="mb-2">Access to data held by third-party services.</li>
+                        <li class="mb-2">Correction of inaccuracies.</li>
+                        <li class="mb-2">Request for erasure (subject to third-party policies).</li>
+                    </ul>
+                    
+                    <h3 class="text-xl font-bold text-slate-800 mt-6 mb-3">8. Children’s Privacy</h3>
+                    <p class="text-slate-600 mb-4 leading-relaxed">Our Service is not intended for individuals under 18 years of age. We do not knowingly collect personal data from children.</p>
+                    
+                    <h3 class="text-xl font-bold text-slate-800 mt-6 mb-3">9. Updates to this Privacy Policy</h3>
+                    <p class="text-slate-600 mb-4 leading-relaxed">We may revise this Privacy Policy from time to time. Updates will be posted on this page, and continued use of the Service implies acceptance of the updated policy.</p>
+                    
+                    <h3 class="text-xl font-bold text-slate-800 mt-6 mb-3">10. Contact & Grievance Officer</h3>
+                    <p class="text-slate-600 mb-4 leading-relaxed">For questions or grievances regarding this Privacy Policy, contact:</p>
+                    <p class="text-slate-600 mb-4 leading-relaxed">👤 <strong class="font-semibold text-slate-700">Grievance Officer:</strong> Sudipta Das</p>
+                    <p class="text-slate-600 mb-4 leading-relaxed">📧 <a href="mailto:gotoupgrade25@gmail.com" class="text-blue-600 hover:underline">gotoupgrade25@gmail.com</a></p>
+                </div>
+            </div>
+            <div id="content-terms-of-service" class="tab-content">
+                <div class="max-w-4xl mx-auto bg-white p-8 rounded-lg shadow-md border">
+                    <h2 class="text-3xl font-bold text-slate-900 mb-4 text-center">📜 Terms of Service – JobFinder</h2>
+                    <p class="text-center text-sm text-slate-500 mb-8">Last Updated: August 29, 2025</p>
+                    
+                    <h3 class="text-xl font-bold text-slate-800 mt-6 mb-3">1. Introduction & Acceptance</h3>
+                    <p class="text-slate-600 mb-4 leading-relaxed">Welcome to JobFinder. These Terms of Service (“Terms”) govern your use of the JobFinder website and services, including the CV Builder, AI Career Mentor, and job directories (collectively, the “Service”). By accessing or using the Service, you agree to comply with and be bound by these Terms. If you do not agree, you may not access or use the Service.</p>
+                    
+                    <h3 class="text-xl font-bold text-slate-800 mt-6 mb-3">2. Description of Service</h3>
+                    <p class="text-slate-600 mb-4 leading-relaxed">JobFinder is an independent career platform that provides:</p>
+                    <ul class="list-disc list-inside text-slate-600 mb-4 pl-4">
+                        <li class="mb-2">A curated directory of links to official government and private-sector job portals.</li>
+                        <li class="mb-2">An AI-powered CV Builder to help users create resumes.</li>
+                        <li class="mb-2">An AI Career Mentor that generates career guidance based on user input.</li>
+                        <li class="mb-2">An Exam Calendar and links to educational and community resources.</li>
+                    </ul>
+                    
+                    <h3 class="text-xl font-bold text-slate-800 mt-6 mb-3">3. User Responsibilities</h3>
+                    <p class="text-slate-600 mb-4 leading-relaxed">When using JobFinder, you agree to:</p>
+                    <ul class="list-disc list-inside text-slate-600 mb-4 pl-4">
+                        <li class="mb-2">✅ Provide accurate and truthful information when using the CV Builder or Career Mentor.</li>
+                        <li class="mb-2">✅ Use the Service only for lawful purposes.</li>
+                        <li class="mb-2">❌ Not use the Service to harass, abuse, or harm others.</li>
+                        <li class="mb-2">❌ Not attempt to disrupt or compromise the security or integrity of the Service.</li>
+                        <li class="mb-2">❌ Not use the Service for commercial purposes without prior written consent.</li>
+                    </ul>
+                    
+                    <h3 class="text-xl font-bold text-slate-800 mt-6 mb-3">4. AI-Powered Tools (CV Builder & Career Mentor)</h3>
+                    <p class="text-slate-600 mb-4 leading-relaxed"><strong class="font-semibold text-slate-700">User Data:</strong> Any information entered into these tools is processed locally in your browser. We do not store this personal information on our servers. You are solely responsible for its accuracy.</p>
+                    <p class="text-slate-600 mb-4 leading-relaxed"><strong class="font-semibold text-slate-700">AI-Generated Content:</strong> Guidance, objectives, and recommendations generated by AI are provided for informational purposes only. They should not be considered professional, financial, or legal advice. JobFinder does not guarantee the accuracy, suitability, or completeness of such content. You are responsible for reviewing and editing all AI-generated material.</p>
+                    
+                    <h3 class="text-xl font-bold text-slate-800 mt-6 mb-3">5. Third-Party Links & Content</h3>
+                    <p class="text-slate-600 mb-4 leading-relaxed">JobFinder contains links to third-party websites (e.g., government job portals, company career pages, Reddit, Quora).</p>
+                    <ul class="list-disc list-inside text-slate-600 mb-4 pl-4">
+                        <li class="mb-2"><strong class="font-semibold text-slate-700">No Affiliation:</strong> JobFinder is an independent platform and is not affiliated with, endorsed by, or officially connected to any third parties linked.</li>
+                        <li class="mb-2"><strong class="font-semibold text-slate-700">No Liability:</strong> We are not responsible for the accuracy, security, or practices of external sites. You access third-party content at your own risk.</li>
+                    </ul>
+                    
+                    <h3 class="text-xl font-bold text-slate-800 mt-6 mb-3">6. Intellectual Property</h3>
+                    <p class="text-slate-600 mb-4 leading-relaxed">All content, branding, design, and features of JobFinder are the property of JobFinder and its owner, Sudipta Das. This includes text, graphics, and layout. You may not copy, reproduce, or redistribute any part of the Service without prior written consent.</p>
+                    
+                    <h3 class="text-xl font-bold text-slate-800 mt-6 mb-3">7. Disclaimer of Warranties</h3>
+                    <p class="text-slate-600 mb-4 leading-relaxed">We strive to provide accurate, helpful, and reliable services. However, JobFinder is provided on an “as is” and “as available” basis. While we work to keep our tools and resources up to date and functioning smoothly, we cannot guarantee that:</p>
+                    <ul class="list-disc list-inside text-slate-600 mb-4 pl-4">
+                        <li class="mb-2">All content will always be 100% accurate or error-free.</li>
+                        <li class="mb-2">The Service will be uninterrupted or free from technical issues.</li>
+                        <li class="mb-2">AI-generated guidance will always meet your personal or professional needs.</li>
+                    </ul>
+                    <p class="text-slate-600 mb-4 leading-relaxed">We encourage users to treat our platform as a helpful resource, not a substitute for professional advice.</p>
+                    
+                    <h3 class="text-xl font-bold text-slate-800 mt-6 mb-3">8. Limitation of Liability</h3>
+                    <p class="text-slate-600 mb-4 leading-relaxed">JobFinder and its owner shall not be liable for any damages — direct, indirect, incidental, or consequential — arising out of your use of the Service, including AI-generated outputs and third-party links.</p>
+                    
+                    <h3 class="text-xl font-bold text-slate-800 mt-6 mb-3">9. Governing Law</h3>
+                    <p class="text-slate-600 mb-4 leading-relaxed">These Terms shall be governed by and construed under the laws of India. Any disputes shall fall under the exclusive jurisdiction of the courts of West Bengal, India.</p>
+                    
+                    <h3 class="text-xl font-bold text-slate-800 mt-6 mb-3">10. Modifications to Terms</h3>
+                    <p class="text-slate-600 mb-4 leading-relaxed">We may revise these Terms at any time. If material changes occur, we will provide at least 30 days’ notice before the new Terms take effect. Continued use of the Service constitutes acceptance of the updated Terms.</p>
+                    
+                    <h3 class="text-xl font-bold text-slate-800 mt-6 mb-3">11. Contact</h3>
+                    <p class="text-slate-600 mb-4 leading-relaxed">For any questions regarding these Terms, contact us at:</p>
+                    <p class="text-slate-600 mb-4 leading-relaxed">📧 <a href="mailto:gotoupgrade25@gmail.com" class="text-blue-600 hover:underline">gotoupgrade25@gmail.com</a></p>
+                </div>
+            </div>
+            </div>
+    </main>
+
+    <footer class="bg-slate-800 text-white pt-12 pb-8">
+        <div class="container mx-auto px-6 text-center">
+            <div class="flex justify-center gap-6 mb-8 text-2xl">
+                <a href="https://www.linkedin.com/in/sudipta-das-etce" target="_blank" rel="noopener noreferrer" class="social-link linkedin text-slate-400" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                <a href="https://discord.gg/nkXqTd32" target="_blank" rel="noopener noreferrer" class="social-link reddit text-slate-400" title="Reddit"><i class="fab fa-reddit-alien"></i></a>
+                <a href="https://www.quora.com/profile/JobFinder-2/" target="_blank" rel="noopener noreferrer" class="social-link quora text-slate-400" title="Quora"><i class="fab fa-quora"></i></a>
+                <a href="https://www.youtube.com/@JobFinderAi" target="_blank" rel="noopener noreferrer" class="social-link youtube text-slate-400" title="YouTube"><i class="fab fa-youtube"></i></a>
+                <a href="mailto:gotoupgrade25@gmail.com" class="social-link email text-slate-400" title="Email"><i class="fas fa-envelope"></i></a>
+            </div>
+            <p>© 2025 JobFinder. All Rights Reserved.</p>
+            <p class="text-xs text-slate-400 mt-2">Maintained by Sudipta Das.</p>
+            <p class="text-xs text-slate-500 mt-6">Disclaimer: JobFinder is an independent directory and is not affiliated with, endorsed by, or officially connected to any government agency, authority, or private organization listed on this site. All trademarks, service marks, and logos are the property of their respective owners and are used for informational purposes only.</p>
+        </div>
+    </footer>
+
+    <div id="modal-container"></div>
+    
+    <script type="module">
+        // Import the functions you need from the SDKs you need
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-app.js";
+        import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-auth.js";
+        import { getFirestore, collection, doc, addDoc, serverTimestamp, query, orderBy, onSnapshot, getDoc, deleteDoc, setDoc } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore.js";
+
+        // ===================================================================================
+        // !!! IMPORTANT FIX FOR GOOGLE SIGN-IN !!!
+        // For Google Sign-In to work, you MUST do the following in your Firebase project:
+        // 1. Go to the Firebase Console (https://console.firebase.google.com/).
+        // 2. Select your project ("jobfinder-india").
+        // 3. Go to "Authentication" -> "Sign-in method" tab.
+        // 4. Click on "Google" from the list of providers and ENABLE it.
+        // 5. Add the domain where you are hosting this website to the "Authorized domains" list.
+        //   - If you are testing locally, you might need to use a local server and add 'localhost'.
+        //   - Running from a 'file://' URL will NOT work.
+        // ===================================================================================
+
+        // Your web app's Firebase configuration
+        const firebaseConfig = {
+          apiKey: "AIzaSyDEKPpFYz7-pxQHKuWuHniTSWhW-9HhLJY",
+          authDomain: "jobfinder-india.firebaseapp.com",
+          projectId: "jobfinder-india",
+          storageBucket: "jobfinder-india.appspot.com",
+          messagingSenderId: "134615361482",
+          appId: "1:134615361482:web:b918b7263d4f15de5c1133",
+          measurementId: "G-BTQ51WLC13"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+        
+        const postId = window.location.pathname.replace(/[^a-zA-Z0-9]/g, '_') || "global_comments";
+        const userArea = document.getElementById('userArea');
+        const avatarImg = document.getElementById('avatar');
+        const newCommentEl = document.getElementById('newComment');
+        const postCommentBtn = document.getElementById('postCommentBtn');
+        const cancelCommentBtn = document.getElementById('cancelCommentBtn');
+        const commentsList = document.getElementById('commentsList');
+
+        function signInWithGoogle() {
+            const provider = new GoogleAuthProvider();
+            signInWithPopup(auth, provider).catch(err => {
+                console.error('Sign-in error', err);
+                alert('Sign-in error: ' + err.message + '\n\nNote: Make sure you have enabled Google as a sign-in provider in your Firebase project console and authorized the domain.');
+            });
+        }
+
+        function signOutUser() { signOut(auth); }
+        
+        onAuthStateChanged(auth, user => {
+          if (user) {
+            userArea.innerHTML = `
+              <img src="${user.photoURL || ''}" style="width:36px;height:36px;border-radius:50%;vertical-align:middle;margin-right:8px" alt="User Avatar">
+              <span style="vertical-align:middle">${escapeHtml(user.displayName || user.email)}</span>
+              <button class="small-btn" id="signOutBtn">Sign out</button>
+            `;
+            avatarImg.src = user.photoURL || '';
+          } else {
+            userArea.innerHTML = `<button class="comments-btn" id="googleSignInBtn">Sign in with Google</button>`;
+            avatarImg.src = '';
+          }
+        });
+
+        userArea.addEventListener('click', (event) => {
+            if (event.target.id === 'googleSignInBtn') { signInWithGoogle(); }
+            if (event.target.id === 'signOutBtn') { signOutUser(); }
+        });
+
+        postCommentBtn.addEventListener('click', async () => {
+          const user = auth.currentUser;
+          if (!user) return alert('Please sign in to post a comment.');
+          const text = newCommentEl.value.trim();
+          if (!text) return alert('Comment cannot be empty.');
+          postCommentBtn.disabled = true;
+
+          try {
+            const threadsRef = collection(db, 'comments', postId, 'threads');
+            await addDoc(threadsRef, {
+              userId: user.uid,
+              userName: user.displayName || user.email,
+              userAvatar: user.photoURL || '',
+              text,
+              createdAt: serverTimestamp()
+            });
+            newCommentEl.value = '';
+          } catch (e) {
+            console.error('Post comment failed', e);
+            alert('Failed to post comment. Check console for details.');
+          } finally {
+            postCommentBtn.disabled = false;
+          }
+        });
+
+        cancelCommentBtn.addEventListener('click', () => newCommentEl.value = '');
+
+        function renderThread(docSnap) {
+            const data = docSnap.data();
+            const commentId = docSnap.id;
+            const container = document.createElement('div');
+            container.className = 'comment';
+            container.id = 'thread-' + commentId;
+            const ownerName = escapeHtml(data.userName || 'User');
+            const timeText = data.createdAt && data.createdAt.toDate ? timeAgo(data.createdAt.toDate()) : '';
+            const avatarSrc = data.userAvatar || 'data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=';
+            
+            container.innerHTML = `
+              <div style="display:flex;gap:12px">
+                <div style="width:44px"><img src="${avatarSrc}" style="width:40px;height:40px;border-radius:50%;background:#eee" alt="Commenter Avatar"></div>
+                <div style="flex:1">
+                  <div><span class="owner">${ownerName}</span> <span class="time">${timeText}</span></div>
+                  <div style="margin-top:6px" id="text-${commentId}">${escapeHtml(data.text)}</div>
+                  <div class="comment-actions">
+                    <button class="small-btn like-btn" data-id="${commentId}">👍 <span class="likes" id="likes-count-${commentId}">0</span></button>
+                    <button class="small-btn reply-toggle" data-id="${commentId}">Reply</button>
+                    <div style="margin-left:auto" id="controls-${commentId}"></div>
+                  </div>
+                  <div class="reply-box" id="reply-box-${commentId}" style="display:none">
+                    <textarea id="reply-input-${commentId}" placeholder="Write a reply..." class="comments-textarea" style="min-height:48px;padding:8px;"></textarea>
+                    <div style="margin-top:6px">
+                       <button class="comments-btn" data-id="${commentId}" id="reply-post-${commentId}">Reply</button>
+                      <button class="comments-outline" id="reply-cancel-${commentId}">Cancel</button>
+                    </div>
+                  </div>
+                  <div class="reply-list" id="replies-${commentId}" style="margin-top:10px"></div>
+                </div>
+              </div>
+            `;
+            return container;
+        }
+
+        const threadsQuery = query(collection(db, 'comments', postId, 'threads'), orderBy('createdAt', 'desc'));
+        const unsubscribeThreads = onSnapshot(threadsQuery, (querySnapshot) => {
+            commentsList.innerHTML = '';
+            if (querySnapshot.empty) {
+                commentsList.innerHTML = `<p class="text-center text-slate-500 py-4">Be the first to comment!</p>`;
+            } else {
+                querySnapshot.forEach((doc) => {
+                    const node = renderThread(doc);
+                    commentsList.appendChild(node);
+                    attachRepliesListener(doc.id);
+                    attachLikeListener(doc.id);
+                    attachControls(doc.id, doc.data());
+                });
+            }
+        }, (error) => {
+            console.error("Error fetching comments:", error);
+            commentsList.innerHTML = `<p class="text-center text-red-500 py-4">Could not load comments. Check your connection and Firebase configuration.</p>`;
+        });
+        
+        function attachRepliesListener(commentId) {
+            const repliesQuery = query(collection(db, 'comments', postId, 'threads', commentId, 'replies'), orderBy('createdAt', 'asc'));
+            onSnapshot(repliesQuery, (snapshot) => {
+                const listEl = document.getElementById('replies-' + commentId);
+                if (!listEl) return;
+                listEl.innerHTML = '';
+                snapshot.forEach(rdoc => {
+                    const r = rdoc.data();
+                    const el = document.createElement('div');
+                    el.className = 'reply';
+                    const author = escapeHtml(r.userName || 'User');
+                    const timeText = r.createdAt && r.createdAt.toDate ? timeAgo(r.createdAt.toDate()) : '';
+                    el.innerHTML = `<div style="font-size:13px"><b>${author}</b> <span class="time">${timeText}</span></div><div style="margin-top:4px">${escapeHtml(r.text)}</div>`;
+                    listEl.appendChild(el);
+                });
+            });
+        }
+        
+        if (!window.eventListenerAttached) {
+            commentsList.addEventListener('click', async (ev) => {
+                const t = ev.target;
+                const user = auth.currentUser;
+
+                if (t.matches('.reply-toggle')) {
+                    const id = t.getAttribute('data-id');
+                    const box = document.getElementById('reply-box-' + id);
+                    if (box) box.style.display = box.style.display === 'none' ? 'block' : 'none';
+                }
+
+                if (t.id && t.id.startsWith('reply-post-')) {
+                    if (!user) return alert('Please sign in to reply');
+                    const id = t.getAttribute('data-id');
+                    const input = document.getElementById('reply-input-' + id);
+                    const text = input.value.trim();
+                    if (!text) return alert('Reply cannot be empty');
+                    t.disabled = true;
+                    try {
+                        const repliesRef = collection(db, 'comments', postId, 'threads', id, 'replies');
+                        await addDoc(repliesRef, {
+                            userId: user.uid,
+                            userName: user.displayName || user.email,
+                            userAvatar: user.photoURL || '',
+                            text,
+                            createdAt: serverTimestamp()
+                        });
+                        input.value = '';
+                        document.getElementById('reply-box-' + id).style.display = 'none';
+                    } catch (e) {
+                        console.error('Reply post failed', e);
+                        alert('Failed to post reply');
+                    } finally {
+                        t.disabled = false;
+                    }
+                }
+
+                if (t.id && t.id.startsWith('reply-cancel-')) {
+                    const id = t.id.replace('reply-cancel-', '');
+                    const box = document.getElementById('reply-box-' + id);
+                    if (box) box.style.display = 'none';
+                }
+
+                if (t.matches('.like-btn') || t.closest('.like-btn')) {
+                    if (!user) return alert('Sign in to like');
+                    const btn = t.closest('.like-btn');
+                    const commentId = btn.getAttribute('data-id');
+                    const likeRef = doc(db, 'comments', postId, 'threads', commentId, 'likes', user.uid);
+                    try {
+                        const docSnap = await getDoc(likeRef);
+                        if (docSnap.exists()) {
+                            await deleteDoc(likeRef);
+                        } else {
+                            await setDoc(likeRef, { userId: user.uid });
+                        }
+                    } catch (e) {
+                        console.error('Like toggle error', e);
+                    }
+                }
+            });
+            window.eventListenerAttached = true;
+        }
+
+        function attachLikeListener(commentId) {
+            const likesRef = collection(db, 'comments', postId, 'threads', commentId, 'likes');
+            onSnapshot(likesRef, (snapshot) => {
+                const count = snapshot.size;
+                const el = document.getElementById('likes-count-' + commentId);
+                if (el) el.textContent = count;
+            });
+        }
+
+        async function attachControls(commentId, data) {
+            const ctrlEl = document.getElementById('controls-' + commentId);
+            if (!ctrlEl) return;
+            ctrlEl.innerHTML = '';
+            
+            const user = auth.currentUser;
+            if (!user) return;
+
+            const isOwner = user.uid === data.userId;
+            let isAdmin = false;
+            try {
+                const adminDoc = await getDoc(doc(db, 'admins', user.uid));
+                if (adminDoc.exists()) isAdmin = true;
+            } catch (err) {
+                console.warn('Admin check failed', err);
+            }
+
+            if (isOwner || isAdmin) {
+                const del = document.createElement('button');
+                del.className = 'small-btn';
+                del.textContent = 'Delete';
+                del.addEventListener('click', async () => {
+                    const confirmMsg = isOwner ? 'Delete your comment?' : 'Delete this comment as admin?';
+                    if (!confirm(confirmMsg)) return;
+                    try {
+                        await deleteDoc(doc(db, 'comments', postId, 'threads', commentId));
+                    } catch (e) { console.error(e); alert('Delete failed'); }
+                });
+                ctrlEl.appendChild(del);
+            }
+        }
+        
+        function escapeHtml(s) {
+            if (!s) return '';
+            // FIX: Correctly escape all necessary characters
+            return s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+        }
+
+        function timeAgo(date) {
+          const diff = (Date.now() - date.getTime())/1000;
+          if (diff < 60) return Math.floor(diff) + 's ago';
+          if (diff < 3600) return Math.floor(diff/60) + 'm ago';
+          if (diff < 86400) return Math.floor(diff/3600) + 'h ago';
+          return Math.floor(diff/86400) + 'd ago';
+        }
+
+        window.addEventListener('beforeunload', () => {
+          if (typeof unsubscribeThreads === 'function') {
+            unsubscribeThreads();
+          }
+        });
+    </script>
+    <script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const audio = document.getElementById('background-music');
+        if (audio) {
+            audio.volume = 0.15;
+            const playAudio = () => {
+                const playPromise = audio.play();
+                if (playPromise !== undefined) {
+                    playPromise.then(_ => {
+                        document.body.removeEventListener('click', playAudio);
+                    }).catch(error => {
+                        console.log("Autoplay prevented. Waiting for user to click.");
+                    });
+                }
+            };
+            playAudio();
+            document.body.addEventListener('click', playAudio, { once: true });
+        }
+    });
+    </script>
+    <script>
+    document.addEventListener('DOMContentLoaded', function () {
+        lucide.createIcons();
+        
+        // --- DATA ARRAYS ---
+        const govtPortals = [ { name: 'NCS', gradientClass: 'ncs-gradient', links: { site: 'https://www.ncs.gov.in/', news: 'https://www.ncs.gov.in/job-seeker', apply: 'https://www.ncs.gov.in/job-seeker' }}, { name: 'Employment News', gradientClass: 'en-gradient', links: { site: 'https://employmentnews.gov.in/', news: 'https://employmentnews.gov.in/', apply: 'https://employmentnews.gov.in/' }}, { name: 'WBPSC', gradientClass: 'wbpsc-gradient', links: { site: 'https://psc.wb.gov.in/', news: 'https://pscwbapplication.in/', apply: 'https://wbpsc.ucanapply.com/secure?app_id=UElZMDAwMDAwMQ==' }}, { name: 'AAI', gradientClass: 'aai-gradient', links: { site: 'https://www.aai.aero', news: 'https://www.aai.aero', apply: 'https://www.aai.aero/en/careers/recruitment' }} ];
+        const govtOrgs = [ { name: 'UPSC', gradientClass: 'upsc-gradient', links: { site: 'https://upsc.gov.in/', news: 'https://upsc.gov.in/press-releases', apply: 'https://upsconline.nic.in/' }}, { name: 'SSC', gradientClass: 'ssc-gradient', links: { site: 'https://ssc.gov.in/', news: 'https://ssc.gov.in/portal/category/notices', apply: 'https://ssc.gov.in/' }}, { name: 'Indian Railways', gradientClass: 'railways-gradient', links: { site: 'https://indianrailways.gov.in/', news: 'https://www.rrbapply.gov.in/#/auth/landing', apply: 'https://www.rrbapply.gov.in/#/auth/landing' }}, { name: 'SBI', gradientClass: 'sbi-gradient', links: { site: 'https://sbi.co.in/', news: 'https://sbi.co.in/web/careers/current-openings', apply: 'https://sbi.co.in/web/careers' }}, { name: 'IBPS', gradientClass: 'rbi-gradient', links: { site: 'https://www.ibps.in/', news: 'https://www.ibps.in/', apply: 'https://www.ibps.in/' }} ];
+        const psuOrgs = [ { name: 'BEL', gradientClass: 'bel-gradient', links: { site: 'https://bel-india.in/homepage/', news: 'https://bel-india.in/job-notifications/', apply: 'https://bel-india.in/job-notifications/' }}, { name: 'BHEL', gradientClass: 'bhel-gradient', links: { site: 'https://www.bhel.com/', news: 'https://careers.bhel.in/index.jsp', apply: 'https://careers.bhel.in/' }}, { name: 'ONGC', gradientClass: 'ongc-gradient', links: { site: 'https://www.ongcindia.com/', news: 'https://ongcindia.com/web/eng/career/recruitment-notice', apply: 'https://ongcindia.com/web/eng/career' }}, { name: 'IOCL', gradientClass: 'iocl-gradient', links: { site: 'https://iocl.com/', news: 'https://iocl.com/latest-job-opening', apply: 'https://iocl.com/careers' }} ];
+        const techOrgs = [ { name: 'ISRO', gradientClass: 'isro-gradient', links: { site: 'https://www.isro.gov.in/', news: 'https://www.isro.gov.in/Careers.html', apply: 'https://www.isro.gov.in/Careers.html' }}, { name: 'DRDO', gradientClass: 'drdo-gradient', links: { site: 'https://www.drdo.gov.in/', news: 'https://www.drdo.gov.in/careers', apply: 'https://rac.gov.in/' }}, { name: 'BARC', gradientClass: 'barc-gradient', links: { site: 'https://www.barc.gov.in/', news: 'https://www.barc.gov.in/careers/recruitment.html', apply: 'https://recruit.barc.gov.in/' }}, { name: 'HAL', gradientClass: 'hal-gradient', links: { site: 'https://hal-india.co.in/home', news: 'https://hal-india.co.in/career', apply: 'https://hal-india.co.in/media-release' }} ];
+        const privateItOrgs = [ { name: 'TCS', gradientClass: 'tcs-gradient', link: 'https://www.tcs.com/careers' }, { name: 'Cognizant', gradientClass: 'cognizant-gradient', link: 'https://careers.cognizant.com/in/en' }, { name: 'Wipro', gradientClass: 'wipro-gradient', link: 'https://careers.wipro.com/' }, { name: 'IBM', gradientClass: 'ibm-gradient', link: 'https://www.ibm.com/in-en/careers' }, { name: 'Infosys', gradientClass: 'infosys-gradient', link: 'https://www.infosys.com/' }, { name: 'JIO', gradientClass: 'jio-gradient', link: 'https://careers.jio.com/' }, { name: 'HCL TECH', gradientClass: 'hcl-gradient', link: 'https://www.hcltech.com/careers/careers-in-india' }, { name: 'Tech Mahindra', gradientClass: 'mahindra-gradient', link: 'https://careers.techmahindra.com/' }, { name: 'Accenture', gradientClass: 'accenture-gradient', link: 'https://www.accenture.com/in-en/careers' }, { name: 'Reliance', gradientClass: 'reliance-gradient', link: 'https://www.ril.com/careers' }, { name: 'TATA', gradientClass: 'tata-gradient', link: 'https://www.tata.com/careers/jobs' } ];
+        const privateFmcgOrgs = [ { name: 'ITC Limited', gradientClass: 'itc-gradient', link: 'https://www.itcportal.com/careers/' }, { name: 'CESC Limited', gradientClass: 'cesc-gradient', link: 'https://www.cesc.co.in/home' }, { name: 'Tata Steel', gradientClass: 'tatasteel-gradient', link: 'https://www.tatasteel.com/careers/' }, { name: 'Exide', gradientClass: 'exide-gradient', link: 'https://www.exideindustries.com/' } ];
+        const privateBankingOrgs = [ { name: 'Bandhan Bank', gradientClass: 'bandhan-gradient', link: 'https://bandhanbank.com/careers' }, { name: 'Kotak Mahindra', gradientClass: 'kotak-gradient', link: 'https://www.kotak.com/en/about-us/careers/tech-jobs.html' } ];
+        
+        const featuredVideos = [ { title: 'UPSC Topper Mock Interview, Akshat Jain (Rank 2)', channel: 'Drishti IAS', url: 'http://www.youtube.com/watch?v=lsJBGvyiAHI' }, { title: 'What is bipolar disorder?', channel: 'TED-Ed', url: 'http://www.youtube.com/watch?v=RrWBhVlD1H8' }, { title: 'Rudranath Trek Uttrakhand', channel: 'Dafadar Babu', url: 'http://www.youtube.com/watch?v=zz6ZxcNhVz0' }, { title: 'Best Study Motivation Video by Khan Sir', channel: 'KGS IAS Hindi', url: 'https://www.youtube.com/watch?v=3pg0nzainMo' } ];
+        const learningChannels = {
+            "Government Exams": [
+                { name: 'StudyIQ IAS', logo: 'https://yt3.googleusercontent.com/QnU8L8IUm5IHAsjvhiNrDqjNhJWX_MWrvwMeVyBWrjP_vnhuhmSIsuQ6Lr5dbTqH2Le5WeGWDA=s160-c-k-c0x00ffffff-no-rj', description: 'Top choice for UPSC Civil Services, known for detailed daily news analysis and current affairs.', url: 'http://www.youtube.com/channel/UCrC8mOqJQpoB7NuIMKIS6rQ' },
+                { name: 'wifistudy', logo: 'https://yt3.googleusercontent.com/Jr4JLPAnzWGFvWAkhMoSV_y2l3BtFP0jmexODmqz-bxpUWjV_tpUOXjQEJHWCLVTSK8R51S4wJk=s160-c-k-c0x00ffffff-no-rj', description: 'One of the largest channels covering SSC, Banking, Railways, and state-level exams.', url: 'https://www.youtube.com/c/Wifistudy' },
+                { name: 'Drishti IAS', logo: 'https://yt3.googleusercontent.com/ytc/AIdro_nIJgQmX4npa3C9aP3swflxhR2ibDoiV84i34GY8R4RPYU=s160-c-k-c0x00ffffff-no-rj', description: 'Highly respected for its Hindi-medium UPSC preparation content and insightful analysis.', url: 'https://www.youtube.com/c/DrishtiIASvideos' }
+            ],
+            "Job Notifications": [
+                { name: 'Adda247', logo: 'https://yt3.googleusercontent.com/VBlra0PfdCh_jlelAbIDGz00SJn-Y6yske-dMiE-nnx79yxvHR5Ms7BJPDZttWsjUEOagc6rpw=s160-c-k-c0x00ffffff-no-rj', description: 'Leading platform for notifications and prep content for banking, SSC, and teaching exams.', url: 'https://www.youtube.com/@adda247' },
+                { name: 'Parcham Classes', logo: 'https://yt3.googleusercontent.com/95ZlkqOmJt-qCxtNd000M_LGg8svRgv_uYkX-rIOllz9SqeWgyX3b8-6njaejXDTjTi2OroNicM=s160-c-k-c0x00ffffff-no-rj', description: 'Parcham Classes: Where the search for top-notch competitive exam preparation concludes!', url: 'https://www.youtube.com/@ParchamClasses' },
+                { name: 'Govt Jobs Adda247', logo: 'https://yt3.googleusercontent.com/uU4xPPmnueM6j17bTfbQn7ROp1sXUMacrFK0rHtOHoJg7cRT-AFYcUAVd3BCxNV4R4osGt0qaDM=s160-c-k-c0x00ffffff-no-rj', description: 'Updates on government jobs', url: 'https://www.youtube.com/@GovtJobsAdda247' }
+            ],
+            "English Learning": [
+                { name: 'Learn English with Let\'s Talk', logo: 'https://placehold.co/64x64/E2E8F0/4A5568?text=LT', description: 'One of India\'s best resources for spoken English, grammar, and communication skills.', url: 'https://www.youtube.com/c/SpokenEnglishGuru' },
+                { name: 'English Connection', logo: 'https://placehold.co/64x64/E2E8F0/4A5568?text=EC', description: 'Excellent for practical, daily-use English and confidence-building.', url: 'https://www.youtube.com/c/EnglishConnectionByKanchan' }
+            ]
+        };
+        
+        // --- RENDER FUNCTIONS ---
+        function renderLogoGrid(containerId, data, isDropdown) { 
+            const container = document.getElementById(containerId); 
+            if (!container) return; 
+            container.innerHTML = data.map(item => {
+                const cardHtml = `<div class="logo-name-card ${item.gradientClass}">${item.name}</div>`;
+                if (isDropdown) {
+                    return `<div class="logo-card-container" data-org="${item.name}">
+                                ${cardHtml}
+                                <div class="logo-dropdown">
+                                    <a href="${item.links.site}" target="_blank" rel="noopener noreferrer">Official Website</a>
+                                    <a href="${item.links.news}" target="_blank" rel="noopener noreferrer">Latest Notifications</a>
+                                    <a href="${item.links.apply}" target="_blank" rel="noopener noreferrer">Apply Online</a>
+                                </div>
+                            </div>`;
+                } else {
+                    return `<a href="${item.link}" target="_blank" rel="noopener noreferrer" class="no-underline">
+                                ${cardHtml}
+                            </a>`;
+                }
+            }).join(''); 
+        }
+
+        renderLogoGrid('govt-portals-grid', govtPortals, true); 
+        renderLogoGrid('govt-logo-grid', govtOrgs, true); 
+        renderLogoGrid('psu-logo-grid', psuOrgs, true); 
+        renderLogoGrid('tech-logo-grid', techOrgs, true); 
+        renderLogoGrid('private-it-grid', privateItOrgs, false); 
+        renderLogoGrid('private-fmcg-grid', privateFmcgOrgs, false); 
+        renderLogoGrid('private-banking-grid', privateBankingOrgs, false);
+        
+        document.body.addEventListener('click', function(e) { 
+            const clickedCardContainer = e.target.closest('.logo-card-container');
+            
+            // Close all active dropdowns that were not the one just clicked
+            document.querySelectorAll('.logo-dropdown.active').forEach(dropdown => { 
+                if (!dropdown.parentElement.contains(clickedCardContainer)) {
+                    dropdown.classList.remove('active'); 
+                }
+            }); 
+            
+            // Toggle the clicked one
+            if (clickedCardContainer) {
+                const dropdown = clickedCardContainer.querySelector('.logo-dropdown');
+                if (dropdown) {
+                    dropdown.classList.toggle('active');
+                }
+            }
+        });
+
+        new Typed('#typed-animation', { strings: ['Your Next Opportunity.', 'Your Dream Job.', 'Your Future Career.'], typeSpeed: 50, backSpeed: 30, loop: true });
+        
+        const subheadings = [ "One destination for every career dream—Govt Jobs, Private Jobs, CV Builder, Exam Calendar, AI Career Mentor, Interview Prep, and a vibrant Community Hub.", "Verified listings, CV Builder, Exam Calendar, AI Career Mentor, and Interview Prep with community guidance across India." ];
+        let subIndex = 0; const subheadingEl = document.getElementById('animated-subheading');
+        function changeSubheading() { subheadingEl.classList.add('subheading-fade-out'); setTimeout(() => { subIndex = (subIndex + 1) % subheadings.length; subheadingEl.textContent = subheadings[subIndex]; subheadingEl.classList.remove('subheading-fade-out'); }, 400); }
+        if (subheadingEl) { subheadingEl.textContent = subheadings[0]; setInterval(changeSubheading, 6000); }
+        
+        function renderLearningHub() {
+            const container = document.getElementById('learning-channels-container'); const featuredContainer = document.getElementById('featured-videos-container');
+            if (!container || !featuredContainer) return;
+            featuredContainer.innerHTML = featuredVideos.map(video => { const videoId = video.url.split('v=')[1]?.split('&')[0]; return `<div class="video-card overflow-hidden"><div class="aspect-video bg-black"><iframe src="https://www.youtube.com/embed/${videoId}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen class="w-full h-full"></iframe></div><div class="p-4"><h4 class="font-bold text-slate-800">${video.title}</h4><p class="text-sm text-slate-500">from ${video.channel}</p></div></div>`; }).join('');
+            let html = '';
+            for (const category in learningChannels) {
+                html += `<div class="mb-12"><h3 class="text-2xl font-bold text-slate-800 mb-6 border-b pb-2">${category}</h3><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">`;
+                learningChannels[category].forEach(channel => { html += `<div class="channel-card flex flex-col"><div class="flex items-center mb-4"><img src="${channel.logo}" alt="${channel.name}" class="w-16 h-16 rounded-full mr-4 bg-slate-200"><h4 class="text-lg font-bold text-slate-900">${channel.name}</h4></div><p class="text-slate-600 text-sm mb-4 flex-grow">${channel.description}</p><a href="${channel.url}" target="_blank" rel="noopener noreferrer" class="mt-auto block text-center bg-red-600 text-white font-semibold py-2 px-4 rounded-lg hover:bg-red-700 transition"><i class="fab fa-youtube mr-2"></i>Visit Channel</a></div>`; });
+                html += `</div></div>`;
+            }
+            container.innerHTML = html;
+        }
+
+        const tabContainer = document.querySelector('[role="tablist"]');
+        tabContainer.addEventListener('click', (e) => {
+            const clickedTab = e.target.closest('[role="tab"]');
+            if (!clickedTab) return;
+            
+            tabContainer.querySelectorAll('[role="tab"]').forEach(tab => tab.setAttribute('aria-selected', 'false'));
+            document.querySelectorAll('.tab-content').forEach(panel => panel.classList.remove('active'));
+            
+            clickedTab.setAttribute('aria-selected', 'true');
+            const targetPanel = document.querySelector(clickedTab.dataset.tabTarget);
+            targetPanel.classList.add('active');
+            
+            if (clickedTab.dataset.tabTarget === '#content-learning-hub' && !document.getElementById('learning-channels-container').innerHTML) {
+                renderLearningHub();
+            }
+            
+            if (clickedTab.dataset.tabTarget === '#content-current-affairs') {
+                fetchAndDisplayNews();
+            }
+        });
+        
+        const modalContainer = document.getElementById('modal-container');
+        function createModal(id, title, content, size = 'max-w-2xl') { const existingModal = document.getElementById(id); if (existingModal) existingModal.remove(); const modalHTML = `<div id="${id}" class="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 opacity-0 transition-opacity duration-300"><div class="bg-white rounded-lg shadow-xl w-11/12 ${size} max-h-[90vh] mx-auto p-6 transform scale-95 transition-transform duration-300 flex flex-col"><div class="flex justify-between items-center border-b pb-3 mb-4"><h3 class="text-2xl font-bold text-slate-800">${title}</h3><button class="close-modal-btn text-slate-500 hover:text-slate-800 text-3xl">×</button></div><div class="flex-grow overflow-y-auto pr-4 -mr-4">${content}</div></div></div>`; modalContainer.insertAdjacentHTML('beforeend', modalHTML); return document.getElementById(id); }
+        function openModal(id) { const modal = document.getElementById(id); if(modal){ modal.style.display = 'flex'; setTimeout(() => { modal.classList.remove('opacity-0'); modal.querySelector('div > div').classList.remove('scale-95'); }, 20); }}
+        function closeModal(modalElement) { const backdrop = modalElement?.closest('div[id]'); if(backdrop){ backdrop.classList.add('opacity-0'); backdrop.querySelector('div > div').classList.add('scale-95'); setTimeout(() => { backdrop.style.display = 'none'; backdrop.remove(); }, 300); }}
+        document.addEventListener('click', (e) => { if (e.target.classList.contains('close-modal-btn')) closeModal(e.target); });
+
+        const teamModalContent = `<div class="text-center"><img src="https://placehold.co/128x128/E2E8F0/4A5568?text=AS" alt="Ankan Sarkar" class="w-32 h-32 rounded-full mx-auto mb-4 shadow-lg object-cover"><h3 class="text-2xl font-bold text-slate-900">Ankan Sarkar</h3><p class="text-lg text-blue-600 font-semibold">Contributing as a Tool Developer</p><p class="text-slate-600 mt-2 font-semibold">Qualifications: <span class="font-normal">Diploma in ETCE</span></p><p class="text-slate-600 mt-4 max-w-xl mx-auto">"Ankan is the mind behind our <b class="text-slate-800">CV Builder</b>."</p></div>`;
+        document.getElementById('open-team-modal').addEventListener('click', () => { createModal('teamModal', 'Meet the Team', teamModalContent); openModal('teamModal'); });
+
+        const RENDER_BACKEND_URL = 'https://jobfinder-backend-armb.onrender.com';
+
+        async function streamGeminiResponse(prompt, targetElement, onCompleteCallback) {
+            targetElement.innerHTML = ''; 
+            let fullResponse = '';
+
+            try {
+                const response = await fetch(`${RENDER_BACKEND_URL}/api/gemini-stream`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ prompt })
+                });
+
+                if (!response.ok) { throw new Error(`HTTP error! status: ${response.status}`); }
+
+                const reader = response.body.getReader();
+                const decoder = new TextDecoder();
+
+                while (true) {
+                    const { done, value } = await reader.read();
+                    if (done) break;
+                    const chunk = decoder.decode(value, { stream: true });
+                    fullResponse += chunk;
+                    targetElement.innerHTML = fullResponse.replace(/\n/g, '<br>');
+                }
+                
+                targetElement.innerHTML = markdownToHtml(fullResponse);
+                
+                if (onCompleteCallback) onCompleteCallback(fullResponse);
+
+            } catch (error) {
+                console.error("Failed to stream response from backend:", error);
+                
+                const checkEligibilityBtn = document.getElementById('checkEligibilityBtn');
+                if (checkEligibilityBtn) {
+                    checkEligibilityBtn.disabled = false;
+                    checkEligibilityBtn.innerHTML = 'Get My Career Plan';
+                }
+                const generateObjectiveBtn = document.getElementById('generate-objective-btn');
+                if (generateObjectiveBtn) {
+                    generateObjectiveBtn.disabled = false;
+                    generateObjectiveBtn.innerHTML = `<i data-lucide="sparkles" class="w-3 h-3"></i> Generate with AI`;
+                    lucide.createIcons();
+                }
+
+                targetElement.innerHTML = `
+                    <div class="p-4 border-l-4 border-yellow-400 bg-yellow-50 rounded-r-lg">
+                        <div class="flex">
+                            <div class="flex-shrink-0">
+                                <svg class="h-5 w-5 text-yellow-500" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M8.485 2.495c.673-1.167 2.357-1.167 3.03 0l6.28 10.875c.673 1.167-.17 2.625-1.516 2.625H3.72c-1.347 0-2.189-1.458-1.515-2.625L8.485 2.495zM10 5a1 1 0 011 1v3a1 1 0 01-2 0V6a1 1 0 011-1zm1 5a1 1 0 10-2 0v2a1 1 0 102 0v-2z" clip-rule="evenodd" /></svg>
+                            </div>
+                            <div class="ml-3">
+                                <h3 class="text-sm font-medium text-yellow-800">Connection Timed Out</h3>
+                                <div class="mt-2 text-sm text-yellow-700">
+                                    <p>The AI service might be waking up from sleep. This can take up to 30 seconds. Please try clicking the button again.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+        
+        let initialMentorPromptContext = '';
+        const mentorInitialView = document.getElementById('mentor-initial-view');
+        const mentorFormView = document.getElementById('mentor-form-view');
+        const eligibilityResultDiv = document.getElementById('eligibilityResult');
+        const followUpChatDiv = document.getElementById('follow-up-chat');
+        const chatResponseDiv = document.getElementById('chat-response');
+        const chatInput = document.getElementById('chat-input');
+        
+        const RENDER_WAKEUP_URL = 'https://jobfinder-backend-armb.onrender.com';
+        
+        document.getElementById('show-career-form').addEventListener('click', () => {
+            console.log("Sending wake-up signal to Render...");
+            fetch(RENDER_WAKEUP_URL).catch(err => console.log("Render service was likely already awake."));
+            mentorInitialView.classList.add('hidden'); 
+            mentorFormView.classList.remove('hidden'); 
+        });
+        
+        document.getElementById('show-exam-form').addEventListener('click', () => {
+            console.log("Sending wake-up signal to Render...");
+            fetch(RENDER_WAKEUP_URL).catch(err => console.log("Render service was likely already awake."));
+            mentorInitialView.classList.add('hidden'); 
+            mentorFormView.classList.remove('hidden'); 
+        });
+
+        const ageSlider = document.getElementById('userAgeSlider'), ageValue = document.getElementById('ageValue');
+        if(ageSlider) ageSlider.addEventListener('input', () => { ageValue.textContent = ageSlider.value; });
+
+        const userQualificationSelect = document.getElementById('userQualification');
+        const qualificationDetailsDiv = document.getElementById('qualification-details-div');
+        const userDisciplineLabel = document.getElementById('userDisciplineLabel');
+        const userDisciplineInput = document.getElementById('userDiscipline');
+
+        function handleQualificationChange() {
+            const selectedValue = userQualificationSelect.value;
+            const options = {
+                'ITI': { label: 'Your ITI Trade', placeholder: 'e.g., Fitter, Electrician' },
+                'Diploma': { label: 'Your Diploma Discipline', placeholder: 'e.g., Mechanical Engineering' },
+                'Graduate': { label: 'Your Graduation Discipline', placeholder: 'e.g., B.Sc in Physics, B.Com' },
+                'Post Graduate': { label: 'Your PG Discipline', placeholder: 'e.g., M.Tech in CSE' }
+            };
+
+            if (options[selectedValue]) {
+                userDisciplineLabel.textContent = options[selectedValue].label;
+                userDisciplineInput.placeholder = options[selectedValue].placeholder;
+                qualificationDetailsDiv.classList.remove('hidden');
+            } else {
+                qualificationDetailsDiv.classList.add('hidden');
+                userDisciplineInput.value = '';
+            }
+        }
+        
+        userQualificationSelect.addEventListener('change', handleQualificationChange);
+        handleQualificationChange(); 
+
+        document.getElementById('checkEligibilityBtn')?.addEventListener('click', async (e) => {
+            const btn = e.currentTarget;
+            btn.disabled = true;
+            btn.innerHTML = `<div class="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div> Getting Your Plan...`;
+            
+            eligibilityResultDiv.innerHTML = `<div class="p-8 text-center"><div class="thinking-animation mb-4"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div><p class="text-slate-500">Your AI Mentor is analyzing your profile...</p></div>`;
+            eligibilityResultDiv.classList.remove('hidden');
+            followUpChatDiv.classList.add('hidden');
+            
+            let qualification = document.getElementById('userQualification').value;
+            const discipline = userDisciplineInput.value;
+            if (discipline && !qualificationDetailsDiv.classList.contains('hidden')) {
+                qualification = `${qualification} in ${discipline}`;
+            }
+
+            const userDetails = `The user is ${ageSlider.value} years old, has a qualification of "${qualification}", and is interested in the "${document.getElementById('userSector').value}" sector.`;
+            const isConfused = document.getElementById('isConfused').checked;
+            
+            let prompt;
+            if (isConfused) {
+                prompt = `Act as an AI Career Mentor named 'Dost' (which means 'friend' in Hindi). Your personality is that of a wise, loving, and supportive older brother. A user from India, feeling very lost and confused about their career, has come to you for guidance. Your response must be deeply empathetic and structured to provide maximum clarity and comfort. **User's Profile:** ${userDetails} Your Response Structure (strictly follow each step, no extra text or explanations): Warm, Brotherly Opening: Start with 1–2 sentences directly addressing my confusion in a kind, supportive tone. One-Line Inspiration: Write a short, powerful quote (max 12 words). ### Your Personalized Career Roadmap ← always use this exact heading. 3-Step Action Plan: Provide exactly 3 steps. Each step must have: A bold heading (2–3 words). A one-sentence explanation (clear and simple). Career Options Table: Create a markdown table with 4 columns: Career Path, Why It Might Suit You, Key Skills to Start With, Starting Salary Range (INR). Show exactly 3–4 career options, short and clear. Loving, Concluding Encouragement: End with 2–3 sentences of warm, brotherly encouragement that makes me feel supported and not alone.`;
+            } else {
+                prompt = `You are an AI Career & Exam Mentor for Indian users. Based on the user's details, provide a concise and actionable plan. User's Details: ${userDetails} ### Your Career Plan ← always use this exact heading. Top Recommendation: Show the best career path in 2–3 sentences. 3 Quick Steps to Start: Skill Focus – one key skill they must work on. Preparation Path – exam/course/certification to follow. Application Strategy – how to target jobs efficiently. Career Options Table: Same 4 columns (Career Path, Why It Might Suit You, Key Skills, Starting Salary INR). Show 2–3 options only. Closing Note: End with 1 sentence encouraging them to take action now.`;
+            }
+            
+            await streamGeminiResponse(prompt, eligibilityResultDiv, (finalResponse) => {
+                initialMentorPromptContext = finalResponse;
+                followUpChatDiv.classList.remove('hidden');
+                btn.disabled = false;
+                btn.innerHTML = `Get My Career Plan`;
+            });
+        });
+
+        document.getElementById('send-chat-btn')?.addEventListener('click', async () => {
+            const userQuestion = chatInput.value;
+            if (!userQuestion.trim()) return;
+            
+            chatResponseDiv.innerHTML = `<div class="thinking-animation mt-4"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>`;
+            const followUpPrompt = `The user has received the following initial career advice: "${initialMentorPromptContext}". Now, they have a follow-up question: "${userQuestion}". Answer this question clearly and concisely, staying within the context of the career plan already provided. Do not repeat the whole plan—just give a direct, helpful clarification in 2–4 sentences.`;
+            
+            await streamGeminiResponse(followUpPrompt, chatResponseDiv, () => {
+                chatInput.value = '';
+            });
+        });
+
+        function markdownToHtml(text) {
+            let html = text
+                .replace(/\*\*\*(.*?)\*\*\*/g, '<strong><em>$1</em></strong>')
+                .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+                .replace(/\*(.*?)\*/g, '<em>$1</em>');
+
+            const tableRegex = /\|(.+?)\|\n\|-+\|([\s\S]*?)(?=\n\n|\n$|$)/g;
+            html = html.replace(tableRegex, (match, headersRow, bodyRows) => {
+                const headers = headersRow.split('|').slice(1, -1).map(h => `<th>${h.trim()}</th>`).join('');
+                const body = bodyRows.trim().split('\n').map(row => {
+                    const cells = row.split('|').slice(1, -1).map(c => `<td>${c.trim()}</td>`).join('');
+                    return `<tr>${cells}</tr>`;
+                }).join('');
+                return `<table><thead><tr>${headers}</tr></thead><tbody>${body}</tbody></table>`;
+            });
+            return html.replace(/\n/g, '<br>').replace(/<br>\s*<br>/g, '</p><p>').replace(/^/, '<p>').replace(/$/, '</p>');
+        }
+
+        const cvForm = document.getElementById('cv-form');
+        const cvPreview = document.getElementById('cv-preview');
+        const qualificationsContainer = document.getElementById('qualifications-container');
+
+        function addQualificationEntry() {
+            const entryCount = qualificationsContainer.children.length;
+            const newEntry = document.createElement('div');
+            newEntry.className = 'qualification-entry border-t pt-4 mt-4';
+            newEntry.innerHTML = `
+                <div class="flex justify-between items-center mb-2">
+                    <label class="font-medium text-slate-700 text-sm">Additional Qualification #${entryCount + 1}</label>
+                    ${entryCount > 0 ? '<button type="button" class="remove-qualification-btn text-red-500 hover:text-red-700 text-xs font-semibold">REMOVE</button>' : ''}
+                </div>
+                <div class="grid grid-cols-2 gap-x-4 gap-y-2 mt-1">
+                    <input type="text" class="input-field col-span-2 qual-institute" placeholder="Institute Name">
+                    <input type="text" class="input-field qual-department" placeholder="Branch/Department">
+                    <input type="text" class="input-field qual-board" placeholder="University/Board">
+                    <input type="number" class="input-field qual-percent" placeholder="Percentage">
+                    <input type="number" class="input-field qual-year" placeholder="Year of Completion">
+                </div>
+            `;
+            
+            if (entryCount > 0) {
+                 newEntry.querySelector('.remove-qualification-btn').addEventListener('click', () => {
+                     newEntry.remove();
+                     updateCVPreview();
+                 });
+            } else {
+                 newEntry.querySelector('label').textContent = 'Graduation / Primary Qualification';
+            }
+
+            qualificationsContainer.appendChild(newEntry);
+            lucide.createIcons();
+        }
+        
+        document.getElementById('add-qualification-btn').addEventListener('click', addQualificationEntry);
+        addQualificationEntry();
+
+        function updateCVPreview() {
+            if (!cvForm || !cvPreview) return;
+            
+            const qualifications = [];
+            document.querySelectorAll('.qualification-entry').forEach(entry => {
+                qualifications.push({
+                    institute: entry.querySelector('.qual-institute').value,
+                    department: entry.querySelector('.qual-department').value,
+                    board: entry.querySelector('.qual-board').value,
+                    percentage: entry.querySelector('.qual-percent').value,
+                    year: entry.querySelector('.qual-year').value,
+                });
+            });
+
+            const data = {
+                firstName: document.getElementById('f_id').value,
+                lastName: document.getElementById('l_id').value,
+                mobile: document.getElementById('mobile').value,
+                email: document.getElementById('email').value,
+                dob: document.getElementById('dob').value,
+                linkedin: document.getElementById('linkedin').value,
+                education: {
+                    qualifications: qualifications,
+                    highersecondary: { institute: document.getElementById('hs_institute').value, department: document.getElementById('hs_department').value, board: document.getElementById('hs_board').value, percentage: document.getElementById('hs_percent').value, year: document.getElementById('hs_year').value },
+                    secondary: { institute: document.getElementById('sec_institute').value, board: document.getElementById('sec_board').value, percentage: document.getElementById('sec_percent').value, year: document.getElementById('sec_year').value },
+                },
+                skills: { technical: document.getElementById('technical').value, tools: document.getElementById('tools').value },
+                projects: document.getElementById('projects').value,
+                cr_obj: document.getElementById('cr_obj').value,
+                declaration: document.getElementById('declaration').value,
+                place: document.getElementById('place').value
+            };
+            const formatText = (text) => text.replace(/\n/g, '<br>');
+            let formattedDob = '';
+            if (data.dob) {
+                const [year, month, day] = data.dob.split('-');
+                formattedDob = `${day}-${month}-${year}`;
+            }
+            let html = `<div class="p-2"><h2 class="text-2xl font-bold text-center text-slate-900">${data.firstName || 'Your'} ${data.lastName || 'Name'}</h2><div class="text-center text-xs text-slate-600 mt-2 border-b pb-3 space-y-1"><div>${data.mobile ? `<span><b>Mobile:</b> +91 ${data.mobile}</span>` : ''}${data.email ? `<span class="mx-2">|</span><span><b>Email:</b> ${data.email}</span>` : ''}</div><div>${data.dob ? `<span><b>DOB:</b> ${formattedDob}</span>` : ''}${data.linkedin ? `<span class="mx-2">|</span><span><b>LinkedIn:</b> ${data.linkedin}</span>` : ''}</div></div>`;
+            if (data.cr_obj) { html += `<div class="mt-4"><h3 class="text-base font-bold text-blue-700 border-b-2 border-blue-200 pb-1 mb-2">CAREER OBJECTIVE</h3><p class="text-slate-700">${formatText(data.cr_obj)}</p></div>`; }
+            
+            let eduHtml = '';
+            const hasQualifications = data.education.qualifications.some(q => q.institute);
+            const hasHs = data.education.highersecondary.institute;
+            const hasSec = data.education.secondary.institute;
+
+            if (hasQualifications || hasHs || hasSec) {
+                eduHtml += `<div class="mt-4"><h3 class="text-base font-bold text-blue-700 border-b-2 border-blue-200 pb-1 mb-2">EDUCATION</h3><ul class="list-disc list-inside space-y-2 text-slate-700">`;
+                data.education.qualifications.forEach(q => {
+                   if(q.institute) eduHtml += `<li><b>${q.department || 'Qualification'}:</b> from <strong>${q.institute}</strong> (${q.board || 'N/A'}) with ${q.percentage || 'N/A'}% in ${q.year || 'N/A'}.</li>`;
+                });
+                if (hasHs) eduHtml += `<li><b>Higher Secondary:</b> from <strong>${data.education.highersecondary.institute}</strong> (${data.education.highersecondary.board || 'N/A'}) in ${data.education.highersecondary.department || 'N/A'} with ${data.education.highersecondary.percentage || 'N/A'}% in ${data.education.highersecondary.year || 'N/A'}.</li>`;
+                if (hasSec) eduHtml += `<li><b>Secondary:</b> from <strong>${data.education.secondary.institute}</strong> (${data.education.secondary.board || 'N/A'}) with ${data.education.secondary.percentage || 'N/A'}% in ${data.education.secondary.year || 'N/A'}.</li>`;
+                eduHtml += `</ul></div>`;
+            }
+            html += eduHtml;
+
+            if (data.skills.technical || data.skills.tools) { html += `<div class="mt-4"><h3 class="text-base font-bold text-blue-700 border-b-2 border-blue-200 pb-1 mb-2">SKILLS</h3>${data.skills.technical ? `<p><b>Technical:</b> ${formatText(data.skills.technical)}</p>` : ''}${data.skills.tools ? `<p class="mt-1"><b>Tools:</b> ${formatText(data.skills.tools)}</p>` : ''}</div>`; }
+            if (data.projects) { html += `<div class="mt-4"><h3 class="text-base font-bold text-blue-700 border-b-2 border-blue-200 pb-1 mb-2">PROJECTS</h3><p class="text-slate-700">${formatText(data.projects)}</p></div>`; }
+            if (data.declaration) { html += `<div class="mt-4"><h3 class="text-base font-bold text-blue-700 border-b-2 border-blue-200 pb-1 mb-2">DECLARATION</h3><p class="text-slate-700 italic">${formatText(data.declaration)}</p></div>`; }
+            html += `<div class="mt-8"><div class="flex justify-between text-sm"><div><b>Date:</b> ${new Date().toLocaleDateString('en-GB')}<br><b>Place:</b> ${data.place || '.....................'}</div><div class="text-right"><div class="h-10"></div><p>( ${data.firstName || ''} ${data.lastName || ''} )</p></div></div></div>`;
+            html += `</div>`;
+            cvPreview.innerHTML = html;
+        }
+
+        if (cvForm) { cvForm.addEventListener('input', updateCVPreview); updateCVPreview(); }
+        
+        document.getElementById('print-cv-btn')?.addEventListener('click', () => {
+            const { jsPDF } = window.jspdf;
+            const downloadButton = document.getElementById('print-cv-btn');
+            
+            const originalButtonText = downloadButton.innerHTML;
+            downloadButton.innerHTML = `<div class="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div> Saving...`;
+            downloadButton.disabled = true;
+
+            const qualifications = [];
+            document.querySelectorAll('.qualification-entry').forEach(entry => {
+                qualifications.push({ institute: entry.querySelector('.qual-institute').value, department: entry.querySelector('.qual-department').value, board: entry.querySelector('.qual-board').value, percentage: entry.querySelector('.qual-percent').value, year: entry.querySelector('.qual-year').value, });
+            });
+
+             const data = {
+                firstName: document.getElementById('f_id').value, lastName: document.getElementById('l_id').value, mobile: document.getElementById('mobile').value, email: document.getElementById('email').value, dob: document.getElementById('dob').value, linkedin: document.getElementById('linkedin').value,
+                education: { qualifications: qualifications, highersecondary: { institute: document.getElementById('hs_institute').value, department: document.getElementById('hs_department').value, board: document.getElementById('hs_board').value, percentage: document.getElementById('hs_percent').value, year: document.getElementById('hs_year').value }, secondary: { institute: document.getElementById('sec_institute').value, board: document.getElementById('sec_board').value, percentage: document.getElementById('sec_percent').value, year: document.getElementById('sec_year').value }, },
+                skills: { technical: document.getElementById('technical').value, tools: document.getElementById('tools').value },
+                projects: document.getElementById('projects').value, cr_obj: document.getElementById('cr_obj').value, declaration: document.getElementById('declaration').value, place: document.getElementById('place').value
+            };
+            
+            const pdf = new jsPDF('p', 'mm', 'a4');
+            const margin = 15;
+            const pageWidth = pdf.internal.pageSize.getWidth();
+            const contentWidth = pageWidth - (margin * 2);
+            let y = 20;
+
+            const addSectionHeading = (title) => {
+                if (y > 270) { pdf.addPage(); y = 20; }
+                pdf.setFont('helvetica', 'bold'); pdf.setFontSize(12); pdf.setTextColor(45, 107, 176);
+                pdf.text(title, margin, y); y += 1;
+                pdf.setDrawColor(190, 227, 248); pdf.setLineWidth(0.5);
+                pdf.line(margin, y, pageWidth - margin, y); y += 6;
+            };
+
+             const addBodyText = (text, options = {}) => {
+                if (!text) return;
+                if (y > 270) { pdf.addPage(); y = 20; }
+                pdf.setFont('helvetica', options.style || 'normal'); pdf.setFontSize(10); pdf.setTextColor(51, 65, 85);
+                const splitText = pdf.splitTextToSize(text, contentWidth - (options.indent || 0));
+                pdf.text(splitText, margin + (options.indent || 0), y);
+                y += (splitText.length * 4) + (options.padding || 2);
+            };
+
+            pdf.setFont('helvetica', 'bold'); pdf.setFontSize(22); pdf.setTextColor(23, 37, 84);
+            pdf.text(`${data.firstName || 'Your'} ${data.lastName || 'Name'}`, pageWidth / 2, y, { align: 'center' }); y += 8;
+
+            pdf.setFont('helvetica', 'normal'); pdf.setFontSize(9); pdf.setTextColor(71, 85, 105);
+            const contactLine1 = `${data.mobile ? `Mobile: +91 ${data.mobile}` : ''}${data.email ? `  |  Email: ${data.email}` : ''}`;
+            let formattedDob = '';
+            if (data.dob) { const [year, month, day] = data.dob.split('-'); formattedDob = `${day}-${month}-${year}`; }
+            const contactLine2 = `${data.dob ? `DOB: ${formattedDob}` : ''}${data.linkedin ? `  |  LinkedIn: ${data.linkedin}` : ''}`;
+            pdf.text(contactLine1, pageWidth / 2, y, { align: 'center' }); y += 4;
+            pdf.text(contactLine2, pageWidth / 2, y, { align: 'center' }); y += 6;
+            pdf.setDrawColor(203, 213, 225);
+            pdf.line(margin, y, pageWidth - margin, y); y += 8;
+
+            if (data.cr_obj) { addSectionHeading('CAREER OBJECTIVE'); addBodyText(data.cr_obj); y += 4; }
+
+            const hasQualifications = data.education.qualifications.some(q => q.institute);
+            if (hasQualifications || data.education.highersecondary.institute || data.education.secondary.institute) {
+                addSectionHeading('EDUCATION');
+                data.education.qualifications.forEach(q => { if(q.institute) addBodyText(`•  ${q.department || 'Qualification'}: from ${q.institute} (${q.board || 'N/A'}) with ${q.percentage || 'N/A'}% in ${q.year || 'N/A'}.`); });
+                if(data.education.highersecondary.institute) addBodyText(`•  Higher Secondary: from ${data.education.highersecondary.institute} (${data.education.highersecondary.board || 'N/A'}) in ${data.education.highersecondary.department || 'N/A'} with ${data.education.highersecondary.percentage || 'N/A'}% in ${data.education.highersecondary.year || 'N/A'}.`);
+                if(data.education.secondary.institute) addBodyText(`•  Secondary: from ${data.education.secondary.institute} (${data.education.secondary.board || 'N/A'}) with ${data.education.secondary.percentage || 'N/A'}% in ${data.education.secondary.year || 'N/A'}.`);
+                y += 4;
+            }
+
+            if(data.skills.technical || data.skills.tools){ addSectionHeading('SKILLS'); if(data.skills.technical) addBodyText(`Technical: ${data.skills.technical}`); if(data.skills.tools) addBodyText(`Tools: ${data.skills.tools}`); y+= 4; }
+            if(data.projects){ addSectionHeading('PROJECTS'); addBodyText(data.projects); y += 4; }
+            if(data.declaration){ addSectionHeading('DECLARATION'); addBodyText(data.declaration, { style: 'italic' }); }
+
+            if (y > 250) { pdf.addPage(); y = 20; }
+            y = 260;
+            pdf.setFontSize(10);
+            pdf.text(`Date: ${new Date().toLocaleDateString('en-GB')}`, margin, y);
+            pdf.text(`( ${data.firstName || ''} ${data.lastName || ''} )`, pageWidth - margin, y, { align: 'right' });
+            y += 5;
+            pdf.text(`Place: ${data.place || '.....................'}`, margin, y);
+
+            pdf.save("cv-resume.pdf");
+
+            setTimeout(() => {
+                downloadButton.innerHTML = originalButtonText;
+                downloadButton.disabled = false;
+                lucide.createIcons();
+            }, 500);
+        });
+
+        document.getElementById('generate-objective-btn')?.addEventListener('click', async (e) => {
+            const btn=e.currentTarget;btn.disabled=true;btn.innerHTML=`<div class="w-3 h-3 border-2 border-white border-t-transparent rounded-full animate-spin"></div> Generating...`;
+            const skills=document.getElementById('technical').value;
+            const gradDept = qualificationsContainer.querySelector('.qualification-entry .qual-department')?.value;
+            const projects=document.getElementById('projects').value;
+            if(!skills){alert("Please enter some technical skills first to get the best results.");btn.disabled=false;btn.innerHTML=`<i data-lucide="sparkles" class="w-3 h-3"></i> Generate with AI`;lucide.createIcons();return;}
+            
+            let prompt = `Act as an expert resume writer. A fresher is creating their CV and needs a powerful career objective. Their Profile: - **Technical Skills:** "${skills}" - **Degree:** "${gradDept || 'Not specified'}" - **Projects:** "${projects ? projects.substring(0, 150) + '...' : 'Not specified'}" Generate three distinct, professional career objectives. Each should be concise (1-2 sentences), tailored, and use action verbs. Format the output with each objective separated ONLY by a double asterisk (**). Example: Objective 1**Objective 2**Objective 3`;
+            
+            const tempDiv = document.createElement('div');
+            await streamGeminiResponse(prompt, tempDiv, (finalResponse) => {
+                const objectives = finalResponse.split('**').map(s => s.trim()).filter(Boolean);
+                const objectivesModalContent = `<p class="text-sm text-slate-500 mb-4">Click on an objective to use it in your CV.</p><div class="space-y-4">${objectives.map(obj => `<div class="p-4 border rounded-lg cursor-pointer hover:bg-slate-100 transition-colors objective-option">${obj}</div>`).join('')}</div>`;
+                createModal('objectivesModal','Choose an AI-Generated Objective', objectivesModalContent);
+                openModal('objectivesModal');
+                document.querySelectorAll('.objective-option').forEach(option => {
+                    option.addEventListener('click', () => {
+                        document.getElementById('cr_obj').value = option.textContent;
+                        updateCVPreview();
+                        closeModal(document.getElementById('objectivesModal'));
+                    });
+                });
+                btn.disabled=false;btn.innerHTML=`<i data-lucide="sparkles" class="w-3 h-3"></i> Generate with AI`;lucide.createIcons();
+            });
+        });
+
+        
+        
+        // --- ##### REVISED & IMPROVED: CURRENT AFFAIRS LOGIC (GOOGLE NEWS RSS) ##### ---
+        const newsFeedContainer = document.getElementById('news-feed-container');
+        const NEWS_CACHE_KEY = 'googleNewsGovtJobsCache';
+        const CACHE_DURATION = 2 * 60 * 60 * 1000; // 2 hours
+
+        function renderNews(items) {
+            if (!newsFeedContainer) return;
+            newsFeedContainer.innerHTML = '';
+            
+            if (!items || items.length === 0) {
+                newsFeedContainer.innerHTML = '<p class="text-center text-slate-500">No relevant news found. Please check back later.</p>';
+                return;
+            }
+
+            const articlesHtml = items.slice(0, 10).map(item => {
+                const publishedDate = new Date(item.pubDate).toLocaleDateString('en-GB', {
+                    day: 'numeric', month: 'long', year: 'numeric'
+                });
+                const sourceName = item.author || "Google News";
+
+                return `
+                    <div class="news-card">
+                        <a href="${item.link}" target="_blank" rel="noopener noreferrer" class="news-card-title">${item.title}</a>
+                        <p class="news-card-meta">
+                            <strong>Source:</strong> ${sourceName} | <strong>Published:</strong> ${publishedDate}
+                        </p>
+                    </div>
+                `;
+            }).join('');
+            
+            newsFeedContainer.innerHTML = articlesHtml;
+        }
+
+        async function fetchAndDisplayNews(forceRefresh = false) {
+            const refreshBtn = document.getElementById('refresh-news-btn');
+            if(forceRefresh && refreshBtn) {
+                 refreshBtn.disabled = true;
+                 refreshBtn.innerHTML = `<div class="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div> Fetching...`;
+            } else {
+                newsFeedContainer.innerHTML = '<div class="loading-spinner"></div>';
+            }
+
+            const cachedData = localStorage.getItem(NEWS_CACHE_KEY);
+            const now = new Date().getTime();
+
+            if (cachedData && !forceRefresh) {
+                const { timestamp, items } = JSON.parse(cachedData);
+                if (now - timestamp < CACHE_DURATION) {
+                    console.log("Loading news from cache (Google RSS).");
+                    renderNews(items);
+                    return;
+                }
+            }
+            
+            console.log("Fetching new articles from Google News RSS.");
+            const searchQuery = encodeURIComponent('UPSC OR SSC OR "government jobs" India OR "Sarkari Naukri" OR "Indian Economy" OR "Government Policy India" OR "Defence News India" OR "Science and Technology India"');
+            const googleRssUrl = `https://news.google.com/rss/search?q=${searchQuery}&hl=en-IN&gl=IN&ceid=IN:en`;
+            const rssToJsonApiUrl = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(googleRssUrl)}`;
+            
+            try {
+                const response = await fetch(rssToJsonApiUrl);
+                if (!response.ok) {
+                    throw new Error(`API request failed with status ${response.status}`);
+                }
+                const data = await response.json();
+                
+                if (data.status === 'ok') {
+                    const cachePayload = {
+                        timestamp: now,
+                        items: data.items
+                    };
+                    localStorage.setItem(NEWS_CACHE_KEY, JSON.stringify(cachePayload));
+                    renderNews(data.items);
+                } else {
+                    throw new Error(`rss2json API returned an error: ${data.message}`);
+                }
+
+            } catch (error) {
+                console.error("Failed to fetch news:", error);
+                newsFeedContainer.innerHTML = `<p class="text-center text-red-500 p-4">Failed to load news. It might be a temporary issue with the news service. Please try again later.</p>`;
+            } finally {
+                 if(refreshBtn) {
+                     refreshBtn.disabled = false;
+                     refreshBtn.innerHTML = `<i data-lucide="refresh-cw" class="w-4 h-4"></i> Refresh News`;
+                     lucide.createIcons();
+                 }
+            }
+        }
+        
+        const refreshBtn = document.getElementById('refresh-news-btn');
+        if (refreshBtn) {
+            refreshBtn.addEventListener('click', () => {
+                fetchAndDisplayNews(true);
+            });
+        }
+
+        // --- AESTHETIC GITA SCRIPT ---
+        const gitaData={chapters:[{id:1,name:"Arjuna Viṣāda Yoga",meaning:"Arjuna's Dilemma",summary:"The story begins on the battlefield of Kurukshetra. The mighty warrior Arjuna asks his charioteer, Lord Krishna, to drive their chariot between the two armies. Upon seeing his own relatives—uncles, cousins, and teachers—in the opposing army, Arjuna is overcome with grief and compassion. He lays down his bow, refusing to fight, arguing that killing his own kin for a kingdom is a terrible sin."},{id:2,name:"Sāṅkhya Yoga",meaning:"The Yoga of Knowledge",summary:"Krishna begins his divine instruction. He explains that the soul (Atman) is eternal, indestructible, and cannot be killed. He tells Arjuna that his duty as a warrior is to fight for righteousness. Krishna introduces the concepts of selfless action (Karma Yoga), where one performs duties without attachment to the results, and describes the qualities of a person with a steady mind, unmoved by joy or sorrow."},{id:3,name:"Karma Yoga",meaning:"The Yoga of Action",summary:"Arjuna is confused: if knowledge is superior to action, why should he engage in this horrible war? Krishna clarifies that no one can remain inactive even for a moment. He emphasizes that performing one's prescribed duties without selfish attachment is the true path. Action done as a sacrifice, for the welfare of the world, does not create karmic bondage."},{id:4,name:"Jñāna Karma Sanyāsa Yoga",meaning:"The Yoga of Knowledge and Action",summary:"Krishna reveals that he has taught this eternal yoga to the sun god Vivasvan in the distant past. He explains that whenever righteousness declines, he incarnates himself to protect the good and destroy evil. He states that both action and inaction can be understood through spiritual knowledge, and the fire of true knowledge burns away all karmic reactions."},{id:5,name:"Karma Sanyāsa Yoga",meaning:"The Yoga of Renunciation",summary:"Arjuna asks which is better: renouncing actions or performing them selflessly. Krishna replies that both paths lead to the same goal, but performing selfless action (Karma Yoga) is superior and easier to practice. A true renunciant is one who is free from desire and aversion, and sees all beings with an equal eye, recognizing the divine in everyone."},{id:6,name:"Dhyāna Yoga",meaning:"The Yoga of Meditation",summary:"Krishna details the practice of meditation. He describes how to prepare the mind and body, focusing on a single point to achieve tranquility. He explains that the mind is restless and difficult to control, but through persistent practice and detachment, it can be tamed. An unsuccessful yogi, he assures Arjuna, is never lost; they are reborn in a righteous family to continue their spiritual journey."},{id:7,name:"Jñāna Vijñāna Yoga",meaning:"The Yoga of Knowledge and Realization",summary:"Krishna explains the nature of absolute reality. He is the source of both the material and spiritual worlds; everything rests in Him like pearls on a thread. He describes his divine and illusory energies (Maya), which are difficult to overcome. However, those who surrender to Him with devotion can easily cross beyond this illusion."},{id:8,name:"Akṣara Brahma Yoga",meaning:"The Yoga of the Imperishable Brahman",summary:"Arjuna asks about the nature of Brahman, karma, and the state of consciousness at the time of death. Krishna explains that whatever one remembers at the moment of leaving the body, they will attain. Therefore, one should practice remembering Him always. He describes the paths of light and darkness that souls take after death, leading to either liberation or rebirth."},{id:9,name:"Rāja Vidyā Rāja Guhya Yoga",meaning:"The Yoga of Royal and Secret Knowledge",summary:"Krishna calls this chapter the 'king of all knowledge.' He explains that he pervades the entire universe, yet remains aloof from it. He states that even those who worship other gods are indirectly worshipping him. He famously declares that anyone can attain the supreme destination by offering him anything—a leaf, a flower, a fruit, or water—with pure devotion."},{id:10,name:"Vibhūti Yoga",meaning:"The Yoga of Divine Glories",summary:"To help Arjuna meditate on His infinite nature, Krishna describes his most prominent divine manifestations (Vibhūtis). He says, 'Among the Adityas, I am Vishnu; among lights, I am the radiant sun; among the Vedas, I am the Sama Veda.' He reveals that he is the beginning, middle, and end of all beings and that his divine glories are endless."},{id:11,name:"Viśvarūpa Darśana Yoga",meaning:"The Yoga of the Universal Form",summary:"Arjuna requests to see Krishna's Universal Form (Viśvarūpa). Krishna grants him divine sight and reveals his cosmic, awe-inspiring form, containing all universes, gods, and beings. It is a terrifying and magnificent sight, with countless mouths, eyes, and blazing light. Overwhelmed, Arjuna begs Krishna to return to his gentle, four-armed form."},{id:12,name:"Bhakti Yoga",meaning:"The Yoga of Devotion",summary:"Arjuna asks who is a better yogi: one who worships the personal form of God (with devotion) or one who meditates on the formless, impersonal Absolute. Krishna declares that those who fix their minds on His personal form and worship Him with faith are the most perfect. He then lists the qualities of his beloved devotee: one who is non-envious, kind, and steady in both happiness and distress."},{id:13,name:"Kṣetra Kṣetrajña Vibhāga Yoga",meaning:"The Yoga of the Field and its Knower",summary:"Krishna explains the difference between the physical body and the eternal soul. The body is the 'field' (Kṣetra), and the soul who knows the body is the 'knower of the field' (Kṣetrajña). True knowledge, he says, is understanding this distinction. He describes how the soul, though situated in the body, is not tainted by its activities, just as the sky is not tainted by the clouds within it."},{id:14,name:"Guṇatraya Vibhāga Yoga",meaning:"The Yoga of the Three Guṇas",summary:"Krishna explains the three modes or qualities (Guṇas) of material nature: Sattva (goodness, purity), Rajas (passion, activity), and Tamas (ignorance, inertia). These three modes bind the soul to the material world. He describes the characteristics of each mode and how they influence a person's thoughts and actions, and finally, how to transcend them through unwavering devotion."},{id:15,name:"Puruṣottama Yoga",meaning:"The Yoga of the Supreme Person",summary:"Krishna uses the metaphor of a giant, inverted banyan tree to describe the material world, with its roots upward and branches downward. He explains that one must cut down this tree of material attachment with the 'axe of detachment.' He then reveals his own supreme nature, declaring that he is Puruṣottama, the Supreme Person, who is transcendental to both the fallible and the infallible."},{id:16,name:"Daivāsura Sampad Vibhāga Yoga",meaning:"The Yoga of Divine and Demonic Natures",summary:"Krishna describes the qualities of two kinds of people: the divine (Daivi) and the demonic (Asuri). Divine qualities include fearlessness, purity, and compassion, which lead to liberation. Demonic qualities like arrogance, anger, and ignorance lead to bondage. He warns that lust, anger, and greed are the three gateways to hell and must be abandoned."},{id:17,name:"Śraddhātraya Vibhāga Yoga",meaning:"The Yoga of the Threefold Faith",summary:"Arjuna asks about those who perform sacrifices with faith but do not follow scriptural rules. Krishna explains that faith itself can be of three types, corresponding to the three Guṇas (Sattva, Rajas, Tamas). He elaborates on how food, sacrifice, austerity, and charity also fall into these three categories based on one's innate nature and level of consciousness."},{id:18,name:"Mokṣa Sanyāsa Yoga",meaning:"The Yoga of Liberation and Renunciation",summary:"In this final, concluding chapter, the entire essence of the Gita is summarized. Krishna explains the true meaning of renunciation and the perfection of selfless action. He emphasizes that one should perform their duty according to their nature and surrender the results to Him. The Gita ends with Krishna's ultimate promise: 'Abandon all varieties of religion and just surrender unto Me. I shall deliver you from all sinful reactions. Do not fear.'"}],verses:{1:[{id:1,text:"धर्मक्षेत्रे कुरुक्षेत्रे समवेता युयुत्सवः | मामकाः पाण्डवाश्चैव किमकुर्वत सञ्जय ||1||",meaning:"Dhritarashtra said: O Sanjaya, after my sons and the sons of Pandu assembled in the place of pilgrimage at Kurukshetra, desiring to fight, what did they do?"}],2:[{id:47,text:"कर्मण्येवाधिकारस्ते मा फलेषु कदाचन | मा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि ||47||",meaning:"You have a right to perform your prescribed duties, but you are not entitled to the fruits of your actions. Never consider yourself to be the cause of the results of your activities, nor be attached to inaction."}],3:[{id:35,text:"श्रेयान्स्वधर्मो विगुणः परधर्मात्स्वनुष्ठितात् | स्वधर्मे निधनं श्रेयः परधर्मो भयावहः ||35||",meaning:"It is far better to discharge one’s prescribed duties, even though faultily, than another’s duties perfectly. Destruction in the course of performing one’s own duty is better than engaging in another’s duties, for to follow another’s path is dangerous."}],4:[{id:7,text:"यदा यदा हि धर्मस्य ग्लानिर्भवति भारत | अभ्युत्थानमधर्मस्य तदात्मानं सृजाम्यहम् ||7||",meaning:"Whenever and wherever there is a decline in religious practice, O descendant of Bharata, and a predominant rise of irreligion—at that time I descend Myself."}],5:[{id:18,text:"विद्याविनयसम्पन्ने ब्राह्मणे गवि हस्तिनि | शुनि चैव श्वपाके च पण्डिताः समदर्शिनः ||18||",meaning:"The humble sages, by virtue of true knowledge, see with equal vision a learned and gentle brāhmaṇa, a cow, an elephant, a dog and a dog-eater."}],6:[{id:5,text:"उद्धरेदात्मनात्मानं नात्मानमवसादयेत् | आत्मैव ह्यात्मनो बन्धुरात्मैव रिपुरात्मन: ||5||",meaning:"One must deliver himself with the help of his mind, and not degrade himself. The mind is the friend of the conditioned soul, and his enemy as well."}],7:[{id:7,text:"मत्तः परतरं नान्यत्किञ्चिदस्ति धनञ्जय | मयि सर्वमिदं प्रोतं सूत्रे मणिगणा इव ||7||",meaning:"O conqueror of wealth, there is no truth superior to Me. Everything rests upon Me, as pearls are strung on a thread."}],8:[{id:16,text:"आब्रह्मभुवनाल्लोकाः पुनरावर्तिनोऽर्जुन | मामुपेत्य तु कौन्तेय पुनर्जन्म न विद्यते ||16||",meaning:"From the highest planet in the material world down to the lowest, all are places of misery wherein repeated birth and death take place. But one who attains to My abode, O son of Kuntī, never takes birth again."}],9:[{id:26,text:"पत्रं पुष्पं फलं तोयं यो मे भक्त्या प्रयच्छति | तदहं भक्त्युपहृतमश्नामि प्रयतात्मन: ||26||",meaning:"If one offers Me with love and devotion a leaf, a flower, a fruit or water, I will accept it."}],10:[{id:8,text:"अहं सर्वस्य प्रभवो मत्तः सर्वं प्रवर्तते | इति मत्वा भजन्ते मां बुधा भावसमन्विताः ||8||",meaning:"I am the source of all spiritual and material worlds. Everything emanates from Me. The wise who perfectly know this engage in My devotional service and worship Me with all their hearts."}],11:[{id:54,text:"भक्त्या त्वनन्यया शक्य अहमेवंविधोऽर्जुन | ज्ञातुं द्रष्टुं च तत्त्वेन प्रवेष्टुं च परन्तप ||54||",meaning:"My dear Arjuna, only by undivided devotional service can I be understood as I am, standing before you, and can thus be seen directly. Only in this way can you enter into the mysteries of My understanding."}],12:[{id:13,text:"अद्वेष्टा सर्वभूतानां मैत्रः करुण एव च | निर्ममो निरहङ्कारः समदुःखसुखः क्षमी ||13||",meaning:"One who is not envious but is a kind friend to all living entities, who does not think himself a proprietor and is free from false ego, who is equal in both happiness and distress, who is tolerant... such a devotee is very dear to Me."}],13:[{id:22,text:"उपद्रष्टानुमन्ता च भर्ता भोक्ता महेश्वरः | परमात्मेति चाप्युक्तो देहेऽस्मिन्पुरुषः परः ||22||",meaning:"Yet in this body there is another, a transcendental enjoyer, who is the Lord, the supreme proprietor, who exists as the overseer and permitter, and who is known as the Supersoul."}],14:[{id:27,text:"ब्रह्मणो हि प्रतिष्ठाहममृतस्याव्ययस्य च | शाश्वतस्य च धर्मस्य सुखस्यैकान्तिकस्य च ||27||",meaning:"And I am the basis of the impersonal Brahman, which is immortal, imperishable and eternal and is the constitutional position of ultimate happiness."}],15:[{id:15,text:"सर्वस्य चाहं हृदि सन्निविष्टो मत्तः स्मृतिर्ज्ञानमपोहनं च | वेदैश्च सर्वैरहमेव वेद्यो वेदान्तकृद्वेदविदेव चाहम् ||15||",meaning:"I am seated in everyone’s heart, and from Me come remembrance, knowledge and forgetfulness. By all the Vedas, I am to be known. Indeed, I am the compiler of Vedanta, and I am the knower of the Vedas."}],16:[{id:23,text:"यः शास्त्रविधिमुत्सृज्य वर्तते कामकारतः | न स सिद्धिमवाप्नोति न सुखं न परां गतिम् ||23||",meaning:"He who discards scriptural injunctions and acts according to his own whims attains neither perfection, nor happiness, nor the supreme destination."}],17:[{id:14,text:"देवद्विजगुरुप्राज्ञपूजनं शौचमार्जवम् | ब्रह्मचर्यमहिंसा च शारीरं तप उच्यते ||14||",meaning:"Austerity of the body consists in worship of the Supreme Lord, the brāhmaṇas, the spiritual master, and superiors like the father and mother, and in cleanliness, simplicity, celibacy and nonviolence."}],18:[{id:78,text:"यत्र योगेश्वरः कृष्णो यत्र पार्थो धनुर्धरः | तत्र श्रीर्विजयो भूतिर्ध्रुवा नीतिर्मतिर्मम ||78||",meaning:"Wherever there is Krishna, the master of all mystics, and wherever there is Arjuna, the supreme archer, there will also certainly be opulence, victory, extraordinary power, and morality. That is my opinion."}]}};
+
+        const gitaContentWrapper = document.getElementById('gita-content-wrapper');
+        let currentChapterId = 1;
+
+        function displayChapter(chapterId) {
+            currentChapterId = parseInt(chapterId);
+            const chapter = gitaData.chapters.find(c => c.id === currentChapterId);
+            if (!chapter) return;
+
+            const navContainer = gitaContentWrapper.querySelector('.gita-quick-nav');
+            navContainer.querySelectorAll('button').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.chapterId == currentChapterId);
+            });
+            
+            const chapterVerses = gitaData.verses[currentChapterId.toString()] || [];
+            let shlokasHtml = chapterVerses.map(verse => `
+                <div class="gita-shloka">
+                    <p class="sanskrit-text">${verse.text}</p>
+                    <p class="text-slate-600 italic mt-4">${verse.meaning}</p>
+                </div>
+            `).join('');
+            
+            if(shlokasHtml === '') { shlokasHtml = `<div class="gita-shloka opacity-70"><p class="text-slate-500 italic">Sample shloka for this chapter can be added to the script.</p></div>`; }
+
+            const chapterHtml = `
+                <div class="mb-6 text-center">
+                     <h3 class="text-4xl font-bold text-[#6a4222]">Chapter ${chapter.id}: ${chapter.name}</h3>
+                     <p class="text-amber-700 text-xl mt-1">${chapter.meaning}</p>
+                </div>
+                <p class="text-slate-700 leading-relaxed text-lg mb-6 text-center max-w-3xl mx-auto">${chapter.summary}</p>
+                ${shlokasHtml}
+            `;
+            
+            const chapterDisplayArea = gitaContentWrapper.querySelector('#gita-chapter-display-area');
+            chapterDisplayArea.innerHTML = chapterHtml;
+
+            const prevBtn = gitaContentWrapper.querySelector('#gita-prev-btn');
+            const nextBtn = gitaContentWrapper.querySelector('#gita-next-btn');
+            prevBtn.disabled = currentChapterId === 1;
+            nextBtn.disabled = currentChapterId === 18;
+        }
+
+        function buildGitaReader() {
+            let fullHtml = `
+                <div class="text-center mb-8">
+                    <div class="gita-quick-nav flex flex-wrap justify-center gap-3">
+                        ${gitaData.chapters.map(c => `<button data-chapter-id="${c.id}">${c.id}</button>`).join('')}
+                    </div>
+                </div>
+                <div id="gita-chapter-display-area" class="min-h-[500px]"></div>
+                <div id="gita-chapter-navigation" class="flex justify-between gap-4 mt-8">
+                    <button id="gita-prev-btn" class="gita-nav-button">
+                        <i data-lucide="arrow-left" class="inline-block mr-2"></i> Previous Chapter
+                    </button>
+                    <button id="gita-next-btn" class="gita-nav-button">
+                        Next Chapter <i data-lucide="arrow-right" class="inline-block ml-2"></i>
+                    </button>
+                </div>
+            `;
+            gitaContentWrapper.innerHTML = fullHtml;
+            lucide.createIcons();
+            
+            gitaContentWrapper.querySelector('.gita-quick-nav').addEventListener('click', (e) => {
+                if(e.target.tagName === 'BUTTON') { displayChapter(e.target.dataset.chapterId); }
+            });
+
+            gitaContentWrapper.querySelector('#gita-prev-btn').addEventListener('click', () => {
+                if(currentChapterId > 1) displayChapter(currentChapterId - 1);
+            });
+
+            gitaContentWrapper.querySelector('#gita-next-btn').addEventListener('click', () => {
+                if(currentChapterId < 18) displayChapter(currentChapterId + 1);
+            });
+
+            displayChapter(1);
+        }
+
+        buildGitaReader();
+
+        const examCalendarData=[{title:"UPSC – Annual Examination Calendar 2025",description:"Download the official PDF for all Union Public Service Commission exam dates, including Civil Services.",link:"https://upsc.gov.in/sites/default/files/Calendar-Year-2025-engl-250424.pdf",linkText:"Download Official PDF",icon:"fa-solid fa-download"},{title:"SSC – Tentative Annual Calendar 2025-2026",description:"Get the tentative schedule for Staff Selection Commission exams like CGL, CHSL, and MTS.",link:"https://mega.nz/file/b9BEVZpD#xnB6C3HbgvL5g1ZGuE6BAkF5EsY0nDvZq-Yd7sAC6fI",linkText:"Download Official PDF",icon:"fa-solid fa-download"},{title:"WBPSC – Indicative Advertisement Schedule 2024",description:"View the indicative advertisement schedule from the West Bengal Public Service Commission.",link:"https://psc.wb.gov.in/current-application.jsp",linkText:"View Official Page",icon:"fa-solid fa-eye"},{title:"RRB (Railway Recruitment Boards)",description:"Annual Recruitment Calendar (Ministry-wide, approved across RRBs)",link:"https://drive.google.com/file/d/1I5aCdhyFYgdU1LLPOwChvwv6IyuBEJ9f/view?usp=drive_link",linkText:"View Official Calendar",icon:"fa-solid fa-eye"},{title:"DGCA – Schedule of Online Examinations",description:"Schedule for online examinations from the Directorate General of Civil Aviation.",link:"https://pariksha.dgca.gov.in/Form/Notice_Board_General_PLT",linkText:"View Exam Notices",icon:"fa-solid fa-plane"},{title:"ISRO – Recruitment Notices",description:"All recruitment notices for the Indian Space Research Organisation are posted on their official careers page.",link:"https://www.isro.gov.in/Careers.html",linkText:"Official ISRO Careers",icon:"fa-solid fa-rocket"},{title:"DRDO RAC (Scientists)",description:"Recruitment for Scientists (Group 'A') at the Defence Research and Development Organisation.",link:"https://rac.gov.in/",linkText:"Visit DRDO RAC Website",icon:"fa-solid fa-flask-vial"},{title:"DRDO CEPTAM (Staff)",description:"Recruitment for Technical & Admin Staff (Group 'B' & 'C') via the Centre for Personnel Talent Management.",link:"https://www.drdo.gov.in/drdo/careers",linkText:"Visit DRDO CEPTAM",icon:"fa-solid fa-users-gear"}];
+
+        const examCardsContainer = document.getElementById('exam-cards-container');
+        if (examCardsContainer) {
+            examCardsContainer.innerHTML = examCalendarData.map(exam => `
+                <div class="exam-card">
+                    <h4 class="exam-card-title">${exam.title}</h4>
+                    <p class="exam-card-description">${exam.description}</p>
+                    <a href="${exam.link}" target="_blank" rel="noopener noreferrer" class="exam-card-link">
+                        <i class="${exam.icon} mr-2"></i>${exam.linkText}
+                    </a>
+                </div>
+            `).join('');
+        }
+
+    });
+    </script>
+</body>
+</html>
